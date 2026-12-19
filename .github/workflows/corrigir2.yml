@@ -16,7 +16,7 @@ jobs:
       - name: Remontar FansJerseyHub do catalogo Shopify
         run: |
           python3 - <<'PY'
-          import subprocess, textwrap
+          import subprocess, textwrap, re
           bruto = subprocess.check_output(['git', 'show', 'origin/fix-fansjerseyhub-links:.github/workflows/corrigir-fansjerseyhub.yml'], text=True)
           linhas = bruto.splitlines()
           ini = next(i for i, l in enumerate(linhas) if "python3 - <<'PY'" in l)
@@ -24,14 +24,14 @@ jobs:
           cod = textwrap.dedent(chr(10).join(linhas[ini + 1:fim]))
           cod = cod.replace('bikeinhouse-v14-fansjerseyhub-shopify', 'bikeinhouse-v21-fansjerseyhub-shopify')
           cod = cod.replace('(previa) ', '')
-          alvo = "categoria(shop_tokens[si]) == grupo"
-          assert alvo in cod
-          cod = cod.replace(alvo, alvo + " and not (shop_tokens[si] & {'shorts', 'short', 'socks', 'sock', 'hat', 'cap', 'scarf'})")
-          marca = "print('Casados Woo-Shopify:', len(match), 'de', len(woo))"
+          cod, n = re.subn(r'categoria\(shop_tokens\[si\]\)\s*==\s*grupo', "categoria(shop_tokens[si]) == grupo and not (shop_tokens[si] & {'shorts', 'short', 'socks', 'sock', 'hat', 'cap', 'scarf'})", cod)
+          assert n == 1, n
+          print('Filtro anti-shorts aplicado:', n)
+          marca = next(l for l in cod.splitlines() if 'Casados Woo-Shopify' in l).strip()
           assert marca in cod
           audit = chr(10).join([marca,
-            "for wi, si in sorted(match.items()):",
-            "    sc = [s for s, a, b in pares if a == wi and b == si]",
+            "for wi, si in sorted(assign.items()):",
+            "    sc = [assign_score[wi]]",
             "    if sc and sc[0] < 0.9:",
             "        print('AUDIT', round(sc[0], 3), woo[wi]['grupo'], '|', woo[wi]['name'], '->', shop[si]['title'])"])
           cod = cod.replace(marca, audit)
