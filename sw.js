@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bikeinhouse-v20-brasileiras-em-cima';
+const CACHE_NAME = 'bikeinhouse-v21-fansjerseyhub-shopify';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
