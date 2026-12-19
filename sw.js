@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bikeinhouse-v17-fullbikes';
+const CACHE_NAME = 'bikeinhouse-v18-fullbikes';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
