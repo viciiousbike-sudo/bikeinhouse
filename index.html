@@ -4726,8 +4726,20 @@
 <section id="fullbikes" aria-label="Produtos Full Bikes Store">
 <h3 class="loja-h2">Full Bikes Store</h3>
 <div class="loja-cupom"><p class="loja-cupom-titulo">🚚 FRETE GRÁTIS na Full Bikes Store</p><p class="loja-cupom-texto">Use o código <strong>FULL0082</strong> no carrinho e ganhe FRETE GRÁTIS para todo o Brasil. Pix e boleto com 10% OFF • Cartão em até 21x sem juros.</p><button type="button" class="loja-codigo" data-codigo="FULL0082">Copiar código FULL0082</button></div>
-<div class="loja-busca-wrap"><input id="full-busca-input" type="search" inputmode="search" placeholder="Buscar na Full Bikes: roda, quadro, camisa..." aria-label="Buscar produtos Full Bikes"><div class="loja-filtro-wrap"><button type="button" id="full-btn-filtrar" aria-expanded="false" aria-controls="full-filtro-painel"><span id="full-rotulo-filtrar">Filtrar: Todos</span></button><div id="full-filtro-painel" class="loja-filtro-painel" hidden><button type="button" class="loja-filtro-btn ativo" data-filtro="padrao" data-rotulo="Todos">Todos</button><button type="button" class="loja-filtro-btn" data-filtro="promocoes" data-rotulo="Promoções">Promoções</button><button type="button" class="loja-filtro-btn" data-filtro="menor" data-rotulo="Menor preço">Menor preço</button><button type="button" class="loja-filtro-btn" data-filtro="maior" data-rotulo="Maior preço">Maior preço</button></div></div></div>
+<p class="loja-secao-sub">220 itens da loja parceira Full Bikes Store. Preço em verde é no Pix ou boleto, já com 10% OFF aplicado.</p>
+<div class="loja-busca">
+<input type="search" id="full-busca-input" placeholder="Buscar roda, quadro, camisa, marca..." aria-label="Buscar na loja Full Bikes Store">
+<div class="loja-filtrar-wrap">
+<button type="button" class="loja-filtrar-btn" id="full-filtrar-btn" aria-expanded="false" aria-controls="full-filtrar-painel"><span id="full-filtrar-rotulo">Filtrar: Todos</span><span class="loja-filtrar-seta" aria-hidden="true">▾</span></button>
+<div class="loja-filtrar-painel" id="full-filtrar-painel" role="group" aria-label="Opções de filtro" hidden>
+<button type="button" class="loja-filtro-btn ativo" data-filtro="padrao" data-rotulo="Todos" aria-pressed="true"><span>Todos</span><span class="loja-filtro-check" aria-hidden="true">✓</span></button>
+<button type="button" class="loja-filtro-btn" data-filtro="promocoes" data-rotulo="Promoções" aria-pressed="false"><span>Promoções</span><span class="loja-filtro-check" aria-hidden="true">✓</span></button>
+<button type="button" class="loja-filtro-btn" data-filtro="menor" data-rotulo="Menor preço" aria-pressed="false"><span>Menor preço</span><span class="loja-filtro-check" aria-hidden="true">✓</span></button>
+<button type="button" class="loja-filtro-btn" data-filtro="maior" data-rotulo="Maior preço" aria-pressed="false"><span>Maior preço</span><span class="loja-filtro-check" aria-hidden="true">✓</span></button>
+</div>
+</div>
 <p class="loja-contagem" id="full-contagem">Mostrando 220 itens</p>
+</div>
 <div class="loja-produtos">
 <article class="loja-card" data-busca="roda de carbono unaas hard se 50d rodas road full bikes" data-pix="5391.00" data-desconto="0" data-promo="0" data-ordem="1"><div class="loja-foto"><img src="https://fullbikesstore.cdn.magazord.com.br/img/2026/01/produto/7071/hard-50d-1.png?ims=290x290" alt="Roda de Carbono Unaas HARD SE 50D" loading="lazy"></div><div class="loja-info"><p class="loja-nome">Roda de Carbono Unaas HARD SE 50D</p><p class="loja-por">R$ 5.391,00 <small>no Pix ou boleto</small></p><p class="loja-obs">R$ 5.990,00 em até 21x de R$ 285,24 sem juros</p><p class="loja-frete">Frete grátis com o código <strong>FULL0082</strong></p><button type="button" class="loja-codigo" data-codigo="FULL0082">Copiar código FULL0082</button><a class="loja-comprar" href="https://www.fullbikestore.com.br/roda-de-carbono-unaas-hard-50d-se-hg?utm_source=moneri&amp;utm_medium=cupom&amp;utm_campaign=fullbikes" target="_blank" rel="noopener sponsored">Comprar na Full Bikes</a></div></article>
 <article class="loja-card" data-busca="roda de carbono unaas hard 2 50d ceramic rodas road full bikes" data-pix="6291.00" data-desconto="0" data-promo="0" data-ordem="2"><div class="loja-foto"><img src="https://fullbikesstore.cdn.magazord.com.br/img/2026/05/produto/7163/07-roda-de-carbono-unaas-hard-50d-se-ceramic.png?ims=290x290" alt="Roda de Carbono Unaas Hard 2 50D Ceramic" loading="lazy"></div><div class="loja-info"><p class="loja-nome">Roda de Carbono Unaas Hard 2 50D Ceramic</p><p class="loja-por">R$ 6.291,00 <small>no Pix ou boleto</small></p><p class="loja-obs">R$ 6.990,00 em até 21x de R$ 332,86 sem juros</p><p class="loja-frete">Frete grátis com o código <strong>FULL0082</strong></p><button type="button" class="loja-codigo" data-codigo="FULL0082">Copiar código FULL0082</button><a class="loja-comprar" href="https://www.fullbikestore.com.br/roda-de-carbono-unaas-hard-50d-ceramic-hg?utm_source=moneri&amp;utm_medium=cupom&amp;utm_campaign=fullbikes" target="_blank" rel="noopener sponsored">Comprar na Full Bikes</a></div></article>
@@ -6651,9 +6663,9 @@ var grade=secao.querySelector('.loja-produtos');
 var input=document.getElementById('full-busca-input');
 var contagem=document.getElementById('full-contagem');
 var vazio=document.getElementById('full-vazio');
-var btnFiltrar=document.getElementById('full-btn-filtrar');
-var painel=document.getElementById('full-filtro-painel');
-var rotulo=document.getElementById('full-rotulo-filtrar');
+var btnFiltrar=document.getElementById('full-filtrar-btn');
+var painel=document.getElementById('full-filtrar-painel');
+var rotulo=document.getElementById('full-filtrar-rotulo');
 var botoes=Array.prototype.slice.call(secao.querySelectorAll('[data-filtro]'));
 var filtroAtual='padrao';
 function normalizar(t){return (t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
