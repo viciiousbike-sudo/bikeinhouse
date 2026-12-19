@@ -35,6 +35,28 @@ jobs:
             "    if sc and sc[0] < 0.9:",
             "        print('AUDIT', round(sc[0], 3), produtos[wi][0], '|', produtos[wi][1]['name'], '->', shop[si]['title'])"])
           cod = cod.replace(marca, audit)
+          regra = chr(10).join([
+            "GENERIC = {'home', 'away', 'third', 'jersey', 'world', 'cup', 'player', 'fan', 'retro', 'special', 'edition', 'kid', 'women', 'goalkeeper', 'kit', 'set', 'long', 'sleeve', 'training', 'match'}",
+            "def entidade(t): return set(x for x in t if x not in GENERIC and not x.isdigit())",
+            "def valido(wi, si):",
+            "    wt = tokens(produtos[wi][1]['name']); st = shop_tokens[si]",
+            "    ew, es = entidade(wt), entidade(st)",
+            "    if not (ew & es): return False",
+            "    if len(ew & es) / len(ew | es) < 0.5: return False",
+            "    for chave in ('women', 'kid', 'goalkeeper', 'player', 'fan', 'retro'):",
+            "        if (chave in wt) != (chave in st): return False",
+            "    lw = wt & {'home', 'away', 'third'}; ls = st & {'home', 'away', 'third'}",
+            "    if lw and ls and lw != ls: return False",
+            "    aw = set(x for x in wt if len(x) == 4 and x.isdigit()); as_ = set(x for x in st if len(x) == 4 and x.isdigit())",
+            "    if aw and as_ and not (aw & as_): return False",
+            "    nw = set(x for x in wt if x.isdigit() and len(x) <= 2); ns = set(x for x in st if x.isdigit() and len(x) <= 2)",
+            "    if nw and ns and not (nw & ns): return False",
+            "    return True",
+            "pairs = [p for p in pairs if valido(p[1], p[2])]",
+            "print('Pares apos regra de identidade:', len(pairs))",
+            "pairs.sort(reverse=True)"])
+          assert "pairs.sort(reverse=True)" in cod
+          cod = cod.replace("pairs.sort(reverse=True)", regra, 1)
           exec(compile(cod, 'gerador', 'exec'), {})
           html = open('index.html', encoding='utf-8').read()
           print('Selo caminhao ocorrencias:', html.count('🚚 FRETE GRÁTIS'))
