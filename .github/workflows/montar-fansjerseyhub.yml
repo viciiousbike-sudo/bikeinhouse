@@ -1,0 +1,157 @@
+name: Montar previa FansJerseyHub
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  montar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: preview-fansjerseyhub
+      - name: Gerar secao FansJerseyHub com 220 itens
+        run: |
+          python3 - <<'PY'
+          import html, json, re, unicodedata, urllib.parse, urllib.request
+          API = 'https://fansjerseyhub.com/wp-json/wc/store/v1/products'
+          FIELDS = 'id,name,permalink,prices,images,on_sale'
+          def fetch(params):
+              url = API + '?' + urllib.parse.urlencode(params)
+              req = urllib.request.Request(url, headers={'User-Agent': 'BikeInHouse previa'})
+              with urllib.request.urlopen(req, timeout=60) as resp:
+                  return json.load(resp)
+          def by_ids(ids):
+              found = {}
+              for i in range(0, len(ids), 50):
+                  chunk = ids[i:i+50]
+                  data = fetch({'include': ','.join(str(x) for x in chunk), 'per_page': 100, '_fields': FIELDS})
+                  for p in data: found[p['id']] = p
+              missing = [x for x in ids if x not in found]
+              if missing: raise SystemExit('IDs nao encontrados: ' + str(missing))
+              return [found[x] for x in ids]
+          clubes_br = [12133,11961,11917,11891,11884,11772,4226,12393,12390,11937,11927,10815,12022,11901,4197,4194,6925,6468,6168,6165,11980,12077,12071,11326,12008,12000,12038,12030,12087,11859,11851]
+          selecoes = [17766,17758,17755,17754,17751,17749,17747,17739,17737,17734,17731,17728,17726,17718,17715,17713,17710,17707,17700,17691,17688,17681,17663,17661,17651,17646,17637,17634,17631,17628,17625,17622,17611,17608,17605,17602,17599,17596,17593,17590,17587,17584,17581,17578,17570,17562,17559,17556,17546,17543,17535,17532,17520,17517,17514,17511,17502,17494,17491,17482,17473,17470,17461,17458,17450,17443,17428,17418,17408,17405]
+          clubes_pop = [16702,16688,16603,16548,16449,16430,16422,16265,15843,15719,14888,14864,14859,14837,14834,14732,14658,14646,12413,12410,12405,12396,12387,12380,12131,12128,12122,12117,12109,12107,12104,12095,12090,12081,12078,12064,12062,12050,12013,11991,11985,11971,11966,11959,11952,11948,11908,11878,11873,11862,11843,11839,11835,11832,11828,11819,11816,11814,11806,11798,11794,11789,11781,11775,11765,11763,11745,11738,11735,11729]
+          brazil = fetch({'search': 'Brazil', 'per_page': 100, '_fields': FIELDS})
+          brazil = [p for p in brazil if p['id'] not in (15823, 15809)]
+          print('Brazil (sem os 2 shorts):', len(brazil))
+          grupos = [('Brazil', brazil), ('clubes brasileiros', by_ids(clubes_br)), ('selecoes', by_ids(selecoes)), ('clubes populares', by_ids(clubes_pop))]
+          produtos, vistos = [], set()
+          for nome, lista in grupos:
+              print(nome, len(lista))
+              for p in lista:
+                  if p['id'] in vistos:
+                      print('DUPLICADO ignorado:', p['id'], p['name'])
+                      continue
+                  vistos.add(p['id'])
+                  produtos.append(p)
+          print('TOTAL unico:', len(produtos))
+          if len(produtos) != 220:
+              raise SystemExit('Total diferente de 220: ' + str(len(produtos)))
+          def preco(p):
+              pr = p.get('prices') or {}
+              atual = int(pr.get('sale_price') or pr.get('price') or 0)
+              regular = int(pr.get('regular_price') or 0)
+              desc = round((1 - atual / regular) * 100) if regular > atual > 0 else 0
+              return atual, regular, desc
+          produtos.sort(key=lambda p: -preco(p)[2])
+          print('Em promocao:', sum(1 for p in produtos if preco(p)[2] > 0))
+          for p in produtos[:3]:
+              print('EXEMPLO', p['id'], html.unescape(p['name']), preco(p), p['permalink'])
+          def usd(cents):
+              return 'US$ ' + ('%.2f' % (cents / 100)).replace('.', ',')
+          def norm(t):
+              t = unicodedata.normalize('NFD', t.lower())
+              return ''.join(c for c in t if unicodedata.category(c) != 'Mn')
+          cards = []
+          for p in produtos:
+              atual, regular, desc = preco(p)
+              nome = html.unescape(p['name']).strip()
+              img = (p.get('images') or [{}])[0].get('src', '')
+              if not img or not atual:
+                  raise SystemExit('Produto sem foto/preco: ' + str(p['id']) + ' ' + nome)
+              link = 'https://www.awin1.com/cread.php?awinmid=126139&awinaffid=3193353&ued=' + urllib.parse.quote(p['permalink'], safe='')
+              selo = '<span class="loja-selo">-' + str(desc) + '%</span>' if desc else ''
+              de = '<p class="loja-de">De <s>' + usd(regular) + '</s></p>' if desc else ''
+              cards.append('<article class="loja-card" data-busca="' + html.escape(norm(nome), quote=True) + '" data-pix="' + ('%.2f' % (atual / 100)) + '" data-desconto="' + str(desc) + '">'
+                  + '<div class="loja-foto"><img src="' + html.escape(img, quote=True) + '" alt="' + html.escape(nome, quote=True) + '" loading="lazy">' + selo + '</div>'
+                  + '<div class="loja-info"><p class="loja-nome">' + html.escape(nome) + '</p>' + de + '<p class="loja-por">' + usd(atual) + '</p>'
+                  + '<p class="loja-obs">Pagamento no cartão internacional (sem Pix)</p><p class="loja-frete">Frete grátis mundial</p>'
+                  + '<a class="loja-comprar" href="' + link.replace('&', '&amp;') + '" target="_blank" rel="noopener sponsored">Comprar</a></div></article>')
+          secao = '<!-- FANSJERSEYHUB: inicio (previa) -->\n'
+          secao += '<section class="loja-secao" id="fansjerseyhub" aria-label="FansJerseyHub">\n'
+          secao += '<h3 class="loja-h2">FansJerseyHub <span class="loja-verde">camisas de futebol</span></h3>\n'
+          secao += '<div class="loja-cupom">FRETE GRÁTIS MUNDIAL • Entrega estimada de 7 a 20 dias úteis • Possíveis taxas de importação são por conta do comprador • Pagamento no cartão internacional (sem Pix) • Preços em dólar (US$)</div>\n'
+          secao += '<p class="loja-secao-sub">220 itens da loja parceira FansJerseyHub, promoções primeiro. Preços em US$, como estão na loja, sem conversão. O frete é grátis para o mundo todo (Free Shipping Worldwide); a entrega é estimada em 7 a 20 dias úteis e possíveis taxas de importação ficam por conta do comprador. Pagamento no cartão internacional, sem Pix.</p>\n'
+          secao += '<div class="loja-busca"><input type="search" id="fans-busca-input" placeholder="Buscar Brasil, Flamengo, Real Madrid..." aria-label="Buscar na loja FansJerseyHub" autocomplete="off">'
+          secao += '<div class="loja-filtrar-wrap"><button type="button" class="loja-filtrar-btn" id="fans-filtrar-btn" aria-haspopup="true" aria-expanded="false">Filtrar: <span id="fans-filtrar-rotulo">Todos</span> ▾</button>'
+          secao += '<div class="loja-filtrar-painel" id="fans-filtrar-painel" hidden>'
+          secao += '<button type="button" class="loja-filtro-btn ativo" data-filtro="padrao" data-rotulo="Todos">Todos</button><button type="button" class="loja-filtro-btn" data-filtro="promocoes" data-rotulo="Promoções">Promoções</button>'
+          secao += '<button type="button" class="loja-filtro-btn" data-filtro="menor" data-rotulo="Menor preço">Menor preço</button><button type="button" class="loja-filtro-btn" data-filtro="maior" data-rotulo="Maior preço">Maior preço</button></div></div></div>\n'
+          secao += '<p class="loja-contagem" id="fans-contagem">Mostrando 220 itens</p>\n'
+          secao += '<div class="loja-produtos">\n' + '\n'.join(cards) + '\n</div>\n</section>\n'
+          secao += '<!-- FANSJERSEYHUB: fim -->\n'
+          script = '<script id="fans-script">\n'
+          script += "(function(){var secao=document.getElementById('fansjerseyhub');if(!secao)return;\n"
+          script += "var busca=document.getElementById('fans-busca-input'),grade=secao.querySelector('.loja-produtos');\n"
+          script += "var cards=Array.prototype.slice.call(secao.querySelectorAll('.loja-card')),contagem=document.getElementById('fans-contagem');\n"
+          script += "var botoes=secao.querySelectorAll('.loja-filtro-btn'),filtrarBtn=document.getElementById('fans-filtrar-btn');\n"
+          script += "var painel=document.getElementById('fans-filtrar-painel'),rotulo=document.getElementById('fans-filtrar-rotulo'),filtroAtual='padrao';\n"
+          script += "function normalizar(t){return (t||'').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'');}\n"
+          script += "function aplicar(){var termo=normalizar(busca.value.trim());var ordenados=cards.slice();\n"
+          script += "if(filtroAtual==='menor')ordenados.sort(function(a,b){return parseFloat(a.dataset.pix)-parseFloat(b.dataset.pix);});\n"
+          script += "else if(filtroAtual==='maior')ordenados.sort(function(a,b){return parseFloat(b.dataset.pix)-parseFloat(a.dataset.pix);});\n"
+          script += "else if(filtroAtual==='promocoes')ordenados.sort(function(a,b){return parseInt(b.dataset.desconto,10)-parseInt(a.dataset.desconto,10);});\n"
+          script += "var visiveis=0;ordenados.forEach(function(card){grade.appendChild(card);\n"
+          script += "var okBusca=!termo||normalizar(card.dataset.busca).indexOf(termo)>-1;\n"
+          script += "var okFiltro=filtroAtual!=='promocoes'||parseInt(card.dataset.desconto,10)>0;\n"
+          script += "var mostrar=okBusca&&okFiltro;card.style.display=mostrar?'':'none';if(mostrar)visiveis++;});\n"
+          script += "contagem.textContent=(termo||filtroAtual!=='padrao')?'Mostrando '+visiveis+' de '+cards.length+' itens':'Mostrando '+cards.length+' itens';}\n"
+          script += "busca.addEventListener('input',aplicar);\n"
+          script += "filtrarBtn.addEventListener('click',function(){var abrir=painel.hidden;painel.hidden=!abrir;filtrarBtn.setAttribute('aria-expanded',abrir?'true':'false');});\n"
+          script += "botoes.forEach(function(btn){btn.addEventListener('click',function(){filtroAtual=btn.dataset.filtro;\n"
+          script += "botoes.forEach(function(b){b.classList.toggle('ativo',b===btn);});rotulo.textContent=btn.dataset.rotulo;\n"
+          script += "painel.hidden=true;filtrarBtn.setAttribute('aria-expanded','false');aplicar();});});\n"
+          script += "document.addEventListener('click',function(e){if(!painel.hidden&&!painel.contains(e.target)&&e.target!==filtrarBtn&&!filtrarBtn.contains(e.target)){painel.hidden=true;filtrarBtn.setAttribute('aria-expanded','false');}});\n"
+          script += "})();\n</script>\n"
+          s = open('index.html', encoding='utf-8').read()
+          s = re.sub(r'<!-- FANSJERSEYHUB: inicio.*?<!-- FANSJERSEYHUB: fim -->\n?', '', s, flags=re.S)
+          s = re.sub(r'<script id="fans-script">.*?</script>\n?', '', s, flags=re.S)
+          for antes, depois in [("querySelector('.loja-produtos')", "querySelector('#lauri .loja-produtos')"), ('querySelector(".loja-produtos")', 'querySelector("#lauri .loja-produtos")'), ("querySelectorAll('.loja-card')", "querySelectorAll('#lauri .loja-card')"), ('querySelectorAll(".loja-card")', 'querySelectorAll("#lauri .loja-card")'), ("querySelectorAll('.loja-filtro-btn')", "querySelectorAll('#lauri .loja-filtro-btn')"), ('querySelectorAll(".loja-filtro-btn")', 'querySelectorAll("#lauri .loja-filtro-btn")')]:
+              if antes in s:
+                  print('escopando seletor Lauri:', antes)
+                  s = s.replace(antes, depois)
+          botao = '<a class="loja-marca loja-ativa" href="#fansjerseyhub">FansJerseyHub<span class="loja-status">Ativa</span><span class="loja-frete">Frete grátis</span></a>'
+          if 'href="#fansjerseyhub"' not in s:
+              s2, n = re.subn(r'<span class="loja-marca loja-breve"[^>]*>FansJerseyHub.*?</span>\s*</span>', botao, s, count=1, flags=re.S)
+              print('botao FansJerseyHub ativado:', n)
+              if n != 1:
+                  raise SystemExit('Nao achei o botao Em breve da FansJerseyHub')
+              s = s2
+          s = s.replace('A Lauri Esporte já está ativa.', 'Lauri Esporte e FansJerseyHub já estão ativas.')
+          s = s.replace('hoje, a Lauri Esporte', 'hoje, Lauri Esporte e FansJerseyHub')
+          if '<footer class="loja-footer">' not in s:
+              raise SystemExit('Nao achei o rodape da loja')
+          s = s.replace('<footer class="loja-footer">', secao + '<footer class="loja-footer">', 1)
+          s = s.replace('</body>', script + '</body>', 1)
+          links = re.findall(r'awinmid=126139&amp;awinaffid=3193353&amp;ued=([^"]+)', secao)
+          print('links Awin Fans:', len(links), 'unicos:', len(set(links)))
+          if len(links) != 220 or len(set(links)) != 220:
+              raise SystemExit('Quantidade de links diferente de 220 ou duplicados')
+          if set(urllib.parse.unquote(x) for x in links) != set(p['permalink'] for p in produtos):
+              raise SystemExit('Links nao batem exatamente com os permalinks dos produtos')
+          open('index.html', 'w', encoding='utf-8').write(s)
+          sw = open('sw.js', encoding='utf-8').read()
+          sw2 = re.sub(r'bikeinhouse-v\d+-[a-z0-9-]+', 'bikeinhouse-v13-fansjerseyhub', sw, count=1)
+          sw2 = sw2.replace('e as imagens dos 220 produtos da Lauri (assets/loja/produtos/)', 'e as imagens dos produtos das lojas parceiras')
+          open('sw.js', 'w', encoding='utf-8').write(sw2)
+          print('OK: secao FansJerseyHub inserida, 220 links conferidos, cache atualizado')
+          PY
+      - name: Commitar na branch de trabalho
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html sw.js
+          git diff --cached --quiet || git commit -m "FansJerseyHub: loja com 220 itens, links Awin por produto"
+          git push origin HEAD:preview-fansjerseyhub
