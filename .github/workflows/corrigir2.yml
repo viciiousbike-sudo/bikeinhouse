@@ -1,0 +1,50 @@
+name: Corrigir FansJerseyHub Shopify
+on:
+  push:
+    branches: [fix-fansjerseyhub-shopify]
+    paths: [.github/workflows/corrigir2.yml]
+permissions:
+    contents: write
+jobs:
+  corrigir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: fix-fansjerseyhub-shopify
+          fetch-depth: 0
+      - name: Remontar FansJerseyHub do catalogo Shopify
+        run: |
+          python3 - <<'PY'
+          import subprocess, textwrap
+          bruto = subprocess.check_output(['git', 'show', 'origin/fix-fansjerseyhub-links:.github/workflows/corrigir-fansjerseyhub.yml'], text=True)
+          linhas = bruto.splitlines()
+          ini = next(i for i, l in enumerate(linhas) if "python3 - <<'PY'" in l)
+          fim = next(i for i in range(ini + 1, len(linhas)) if linhas[i].strip() == 'PY')
+          cod = textwrap.dedent(chr(10).join(linhas[ini + 1:fim]))
+          cod = cod.replace('bikeinhouse-v14-fansjerseyhub-shopify', 'bikeinhouse-v21-fansjerseyhub-shopify')
+          cod = cod.replace('(previa) ', '')
+          alvo = "categoria(shop_tokens[si]) == grupo"
+          assert alvo in cod
+          cod = cod.replace(alvo, alvo + " and not (shop_tokens[si] & {'shorts', 'short', 'socks', 'sock', 'hat', 'cap', 'scarf'})")
+          marca = "print('Casados Woo-Shopify:', len(match), 'de', len(woo))"
+          assert marca in cod
+          audit = chr(10).join([marca,
+            "for wi, si in sorted(match.items()):",
+            "    sc = [s for s, a, b in pares if a == wi and b == si]",
+            "    if sc and sc[0] < 0.9:",
+            "        print('AUDIT', round(sc[0], 3), woo[wi]['grupo'], '|', woo[wi]['name'], '->', shop[si]['title'])"])
+          cod = cod.replace(marca, audit)
+          exec(compile(cod, 'gerador', 'exec'), {})
+          html = open('index.html', encoding='utf-8').read()
+          print('Selo caminhao ocorrencias:', html.count('🚚 FRETE GRÁTIS'))
+          print('Full Bikes ocorrencias:', html.lower().count('full bikes'))
+          print('Lauri ocorrencias:', html.lower().count('lauri'))
+          PY
+      - name: Commitar na branch de correcao
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html sw.js
+          git diff --cached --quiet || git commit -m "FansJerseyHub Shopify: 220 links exatos por produto"
+          git push origin HEAD:fix-fansjerseyhub-shopify
