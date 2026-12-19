@@ -66,6 +66,7 @@ jobs:
           assert "final = []; substituicoes = []" in cod
           cod = cod.replace("final = []; substituicoes = []", nova_cat, 1)
           fallback = "        if not cands: cands = [si for si in range(len(shop)) if si not in used and categoria(shop_tokens[si]) == grupo and shop[si].get('images') and preco_shop(shop[si])[0] > 0 and not (shop_tokens[si] & {'shorts', 'short', 'socks', 'sock', 'hat', 'cap', 'scarf', 'tracksuit', 'polo', 'hoodie', 'jacket', 'pants'})]"
+          fallback = fallback + chr(10) + "        if not cands: cands = [si for si in range(len(shop)) if si not in used and categoria(shop_tokens[si]) in ({'Brazil', 'selecoes'} if grupo in {'Brazil', 'selecoes'} else {'clubes_br', 'clubes_pop'}) and shop[si].get('images') and preco_shop(shop[si])[0] > 0 and not (shop_tokens[si] & {'shorts', 'short', 'socks', 'sock', 'hat', 'cap', 'scarf', 'tracksuit', 'polo', 'hoodie', 'jacket', 'pants'}) and all((k in wt) == (k in shop_tokens[si]) for k in ('women', 'kid', 'goalkeeper', 'player', 'fan', 'retro'))]"
           cod, n4 = re.subn(r"(cands = \[si for si in range\(len\(shop\)\].*)", lambda m: m.group(1) + chr(10) + fallback, cod)
           print('Fallback patch:', n4)
           exec(compile(cod, 'gerador', 'exec'), {})
