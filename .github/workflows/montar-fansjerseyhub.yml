@@ -1,6 +1,9 @@
 name: Montar previa FansJerseyHub
 on:
   workflow_dispatch:
+  push:
+    branches: [preview-fansjerseyhub]
+      paths: ['.github/workflows/montar-fansjerseyhub.yml']
 permissions:
   contents: write
 jobs:
