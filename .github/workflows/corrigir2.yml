@@ -33,7 +33,7 @@ jobs:
             "for wi, si in sorted(assign.items()):",
             "    sc = [assign_score[wi]]",
             "    if sc and sc[0] < 0.9:",
-            "        print('AUDIT', round(sc[0], 3), woo[wi]['grupo'], '|', woo[wi]['name'], '->', shop[si]['title'])"])
+            "        print('AUDIT', round(sc[0], 3), produtos[wi][0], '|', produtos[wi][1]['name'], '->', shop[si]['title'])"])
           cod = cod.replace(marca, audit)
           exec(compile(cod, 'gerador', 'exec'), {})
           html = open('index.html', encoding='utf-8').read()
