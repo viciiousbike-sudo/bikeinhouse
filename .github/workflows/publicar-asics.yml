@@ -29,9 +29,12 @@ jobs:
           assert html.count(breve) == 1, 'marca ASICS em breve nao encontrada'
           ativa = '<a class="loja-marca loja-ativa" href="#asics">ASICS<span class="loja-status">Ativa</span><span class="loja-frete">🚚 Frete grátis Sul +R$119,99</span></a>'
           html = html.replace(breve, ativa, 1)
-          intro = 'As grades Lauri Sports, FansJerseyHub e Full Bikes já estão ativas'
-          assert html.count(intro) == 1
-          html = html.replace(intro, 'As grades Lauri Sports, Full Bikes, ASICS e FansJerseyHub já estão ativas', 1)
+          intro = 'Lauri Esporte, FansJerseyHub e Full Bikes Store já estão ativas'
+          assert html.count(intro) == 1, html.count(intro)
+          html = html.replace(intro, 'Lauri Esporte, Full Bikes Store, ASICS e FansJerseyHub já estão ativas', 1)
+          regras = 'hoje, Lauri Esporte, FansJerseyHub e Full Bikes Store'
+          if html.count(regras) == 1:
+              html = html.replace(regras, 'hoje, Lauri Esporte, Full Bikes Store, ASICS e FansJerseyHub', 1)
           assert html.index('id="fullbikes"') < html.index('id="asics"') < html.index('id="fansjerseyhub"')
           idx.write_text(html, encoding='utf-8')
           sec.unlink()
