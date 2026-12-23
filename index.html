@@ -6955,5 +6955,18 @@ document.addEventListener('click',function(e){if(!painel.hidden&&!painel.contain
       sincronizar();
     })();
   </script>
+
+  <!-- Ficha técnica: link direto /#ficha-tecnica abre o fluxo de preenchimento -->
+  <script>
+    (function () {
+      if (window.location.hash !== '#ficha-tecnica') return;
+      var splash = document.getElementById('splash-screen');
+      var regras = document.getElementById('rules-screen');
+      if (!splash || !regras) return;
+      splash.classList.add('hidden');
+      regras.classList.remove('hidden');
+      window.scrollTo(0, 0);
+    })();
+  </script>
 </body>
 </html>
