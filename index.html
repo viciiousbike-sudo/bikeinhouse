@@ -126,6 +126,14 @@
       display: none !important;
     }
 
+    /* Botão patrocinadores: só na tela inicial, nunca nas próximas telas */
+    #splash-screen.hidden #patrocinadores-inicio-wrap,
+    #splash-screen.hidden #btn-patrocinadores-inicio {
+      display: none !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+    }
+
     /* =========================================================================
        2. CENÁRIO FOTOGRÁFICO REALISTA + TEXTURA DE FIBRA DE CARBONO + CANVAS
        ========================================================================= */
@@ -1619,8 +1627,8 @@
         <span>ENTRAR NA LOJA</span>
       </button>
     </div>
-    <div style="width:100%;max-width:620px;margin-top:14px;text-align:left;">
-      <a href="patrocinadores.html" aria-label="Espaço reservado patrocinadores" style="display:inline-flex;align-items:center;gap:6px;background:#111613;color:#22c55e;border:1px solid rgba(34,197,94,.55);border-radius:999px;padding:10px 14px;font:700 13px/1.2 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.45)">🔒 Espaço reservado patrocinadores</a>
+    <div id="patrocinadores-inicio-wrap" style="width:100%;max-width:620px;margin-top:14px;text-align:left;">
+      <a id="btn-patrocinadores-inicio" href="patrocinadores.html" aria-label="Espaço reservado patrocinadores" style="display:inline-flex;align-items:center;gap:6px;background:#111613;color:#22c55e;border:1px solid rgba(34,197,94,.55);border-radius:999px;padding:10px 14px;font:700 13px/1.2 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.45)">🔒 Espaço reservado patrocinadores</a>
     </div>
   </section>
 
@@ -6924,5 +6932,28 @@ painel.hidden=true;filtrarBtn.setAttribute('aria-expanded','false');aplicar();})
 document.addEventListener('click',function(e){if(!painel.hidden&&!painel.contains(e.target)&&e.target!==filtrarBtn&&!filtrarBtn.contains(e.target)){painel.hidden=true;filtrarBtn.setAttribute('aria-expanded','false');}});
 })();
 </script>
+
+  <!-- Patrocinadores: botão só na primeira página -->
+  <script>
+    (function () {
+      var splash = document.getElementById('splash-screen');
+      var wrap = document.getElementById('patrocinadores-inicio-wrap');
+      if (!splash || !wrap) return;
+      function sincronizar() {
+        var naInicial = !splash.classList.contains('hidden');
+        wrap.style.display = naInicial ? '' : 'none';
+        wrap.setAttribute('aria-hidden', naInicial ? 'false' : 'true');
+      }
+      ['btn-start-app', 'btn-open-store'].forEach(function (id) {
+        var b = document.getElementById(id);
+        if (b) b.addEventListener('click', function () {
+          wrap.style.display = 'none';
+          wrap.setAttribute('aria-hidden', 'true');
+        }, true);
+      });
+      new MutationObserver(sincronizar).observe(splash, { attributes: true, attributeFilter: ['class'] });
+      sincronizar();
+    })();
+  </script>
 </body>
 </html>
