@@ -151,12 +151,12 @@
       <button class="comprar opcao barganha" onclick="mostrarBarganha()">Barganhar: compartilhar e ganhar o curso</button>
     </div>
     <div id="painelBarganha" style="display:none">
-      <p style="margin-top:16px">Compartilhe o aplicativo <b>5 vezes em grupos no Facebook</b> ou <b>1 vez no Instagram</b> e ganhe um cupom que libera os <b>4 módulos sem pagamento</b>. Um cupom por e-mail.</p>
+      <p style="margin-top:16px">Compartilhe o aplicativo <b>1 vez em grupo no Facebook</b> ou <b>1 vez no Instagram</b> e ganhe um cupom que libera os <b>4 módulos sem pagamento</b>. Um cupom por e-mail.</p>
       <img src="assets/compartilhar/arte-compartilhamento.png" alt="BikeIn'House — oficina domiciliar em Porto Alegre, loja e curso para todo o Brasil" style="width:100%;border-radius:10px;border:1px solid #66ff33;margin-bottom:12px">
       <p>Este é o material que vai ser compartilhado, com este texto pronto:</p>
       <p id="textoCompartilhar" style="background:#000;border:1px solid #444;border-radius:10px;padding:12px">BikeIn'House — Oficina domiciliar em Porto Alegre. Venda de materiais para atletas de alto e médio padrão por meio de lojas patrocinadoras, para todo o Brasil. Formação técnica e curso da área com certificação assinada, para todo o Brasil. https://www.bikeinhousee.com.br/</p>
-      <button class="comprar opcao barganha" id="btnFacebook" onclick="compartilharFacebook()">Compartilhar em grupos no Facebook — 0 de 5</button>
-      <p id="contadorFacebook">Facebook: 0 de 5 compartilhamentos</p>
+      <button class="comprar opcao barganha" id="btnFacebook" onclick="compartilharFacebook()">Compartilhar em grupo no Facebook — 0 de 1</button>
+      <p id="contadorFacebook">Facebook: 0 de 1 compartilhamento</p>
       <button class="comprar opcao barganha" id="btnInstagram" onclick="compartilharInstagram()">Compartilhar no Instagram — 0 de 1</button>
       <p id="contadorInstagram">Instagram: 0 de 1 compartilhamento</p>
       <p>Para o Instagram, baixe a imagem pronta, poste no story ou no feed e cole o texto que foi copiado:</p>
@@ -198,9 +198,9 @@ function abrir(id, nome) {
   document.getElementById('opcoes').style.display = 'none';
   document.getElementById('painelBarganha').style.display = 'none';
   document.getElementById('resultadoCupom').innerHTML = '';
-  document.getElementById('contadorFacebook').textContent = 'Facebook: 0 de 5 compartilhamentos';
+  document.getElementById('contadorFacebook').textContent = 'Facebook: 0 de 1 compartilhamento';
   document.getElementById('contadorInstagram').textContent = 'Instagram: 0 de 1 compartilhamento';
-  document.getElementById('btnFacebook').textContent = 'Compartilhar em grupos no Facebook — 0 de 5';
+  document.getElementById('btnFacebook').textContent = 'Compartilhar em grupo no Facebook — 0 de 1';
   document.getElementById('btnInstagram').textContent = 'Compartilhar no Instagram — 0 de 1';
   document.getElementById('btnLiberar').disabled = true;
   document.getElementById('aviso').textContent = '';
@@ -259,16 +259,16 @@ function mostrarBarganha() {
   document.getElementById('painelBarganha').scrollIntoView({ behavior: 'smooth' });
 }
 function conferirBarganha() {
-  document.getElementById('btnLiberar').disabled = !(cliquesFacebook >= 5 || clicouInstagram);
+  document.getElementById('btnLiberar').disabled = !(cliquesFacebook >= 1 || clicouInstagram);
 }
 function compartilharFacebook() {
   copiarTextoCompartilhar();
   window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(LINK_APLICATIVO) + '&quote=' + encodeURIComponent(TEXTO_COMPARTILHAR), '_blank');
-  if (cliquesFacebook < 5) cliquesFacebook++;
-  document.getElementById('contadorFacebook').textContent = 'Facebook: ' + cliquesFacebook + ' de 5 compartilhamentos';
-  document.getElementById('btnFacebook').textContent = cliquesFacebook >= 5
-    ? '✓ Facebook — 5 de 5 compartilhamentos em grupos'
-    : 'Compartilhar em grupos no Facebook — ' + cliquesFacebook + ' de 5';
+  if (cliquesFacebook < 1) cliquesFacebook++;
+  document.getElementById('contadorFacebook').textContent = 'Facebook: ' + cliquesFacebook + ' de 1 compartilhamento';
+  document.getElementById('btnFacebook').textContent = cliquesFacebook >= 1
+    ? '✓ Facebook — 1 de 1 compartilhamento em grupo'
+    : 'Compartilhar em grupo no Facebook — ' + cliquesFacebook + ' de 1';
   conferirBarganha();
 }
 function compartilharInstagram() {
