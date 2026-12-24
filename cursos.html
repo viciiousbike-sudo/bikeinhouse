@@ -83,6 +83,7 @@
 <footer>
   BikeIn'House — Oficina de bicicletas a domicílio • Porto Alegre<br>
   <a href="https://www.bikeinhousee.com.br/">www.bikeinhousee.com.br</a>
+  <br>Você pode desistir da compra em até 7 dias: <a href="https://bikeinhouse-curso.bikeinhouse.workers.dev/desistir">Solicitar desistência</a>
 </footer>
 
 <div class="modal" id="modal">
@@ -90,24 +91,75 @@
     <h3 id="titulo"></h3>
     <p>Digite seu e-mail. Enviaremos um código de verificação para ele — é para esse e-mail que o PDF vai depois do pagamento.</p>
     <input type="email" id="email" placeholder="seu@email.com" autocomplete="email">
-    <button class="comprar" onclick="verificar()">Enviar código</button>
-    <p class="aviso" id="aviso">As vendas abrirão em breve. Volte daqui a pouco!</p>
+    <input type="text" id="codigo" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="Código de 6 dígitos enviado ao seu e-mail" style="display:none">
+    <button class="comprar" id="btnVerificar" onclick="verificar()">Enviar código</button>
+    <p class="aviso" id="aviso"></p>
     <button class="fechar" onclick="fechar()">Fechar</button>
   </div>
 </div>
 
 <script>
-  var modulo = '';
-  function abrir(id, nome) {
-    modulo = id;
-    document.getElementById('titulo').textContent = nome + ' — R$ 29,99';
-    document.getElementById('modal').classList.add('aberto');
+var modulo = '';
+var codigoEnviado = false;
+function abrir(id, nome) {
+  modulo = id;
+  codigoEnviado = false;
+  document.getElementById('titulo').textContent = nome + ' — R$ 29,99';
+  document.getElementById('codigo').value = '';
+  document.getElementById('codigo').style.display = 'none';
+  document.getElementById('btnVerificar').textContent = 'Enviar código';
+  document.getElementById('aviso').textContent = '';
+  document.getElementById('aviso').style.display = 'none';
+  document.getElementById('modal').classList.add('aberto');
+}
+function fechar() { document.getElementById('modal').classList.remove('aberto'); }
+async function verificar() {
+  var email = document.getElementById('email').value.trim();
+  var codigoEl = document.getElementById('codigo');
+  var aviso = document.getElementById('aviso');
+  aviso.style.display = 'block';
+  if (!email || !email.includes('@')) {
+    aviso.textContent = 'Informe um e-mail válido.';
+    return;
   }
-  function fechar() { document.getElementById('modal').classList.remove('aberto'); }
-  function verificar() {
-    // Ligação com o servidor de verificação/pagamento entra aqui.
-    document.getElementById('aviso').style.display = 'block';
+  try {
+    if (!codigoEnviado) {
+      aviso.textContent = 'Enviando código...';
+      var r = await fetch('https://bikeinhouse-curso.bikeinhouse.workers.dev/api/codigo', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: email, modulo: modulo })
+      });
+      var d = await r.json().catch(function() { return {}; });
+      if (!r.ok) throw new Error(d.erro || d.error || 'Não foi possível enviar o código. Tente novamente.');
+      codigoEnviado = true;
+      codigoEl.style.display = 'block';
+      codigoEl.focus();
+      document.getElementById('btnVerificar').textContent = 'Confirmar código e pagar';
+      aviso.textContent = 'Enviamos um código de 6 dígitos para o seu e-mail.';
+      return;
+    }
+    var codigo = codigoEl.value.trim();
+    if (!/^\d{6}$/.test(codigo)) {
+      aviso.textContent = 'Informe o código de 6 dígitos.';
+      return;
+    }
+    aviso.textContent = 'Verificando...';
+    var r2 = await fetch('https://bikeinhouse-curso.bikeinhouse.workers.dev/api/comprar', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: email, modulo: modulo, codigo: codigo })
+    });
+    var d2 = await r2.json().catch(function() { return {}; });
+    if (!r2.ok || !d2.checkoutLink) throw new Error(d2.erro || d2.error || 'Não foi possível iniciar o pagamento. Tente novamente.');
+    location.href = d2.checkoutLink;
+  } catch (e) {
+    aviso.textContent = e.message || 'Algo deu errado. Tente novamente.';
   }
+}
+document.getElementById('modal').addEventListener('click', function(e) {
+  if (e.target === this) fechar();
+});
 </script>
 </body>
 </html>
