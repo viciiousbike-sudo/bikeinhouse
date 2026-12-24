@@ -38,6 +38,19 @@
   .caixa p { color: #ccc; font-size: 14px; margin-bottom: 14px; }
   .caixa input { width: 100%; padding: 13px; border-radius: 10px; border: 1px solid #444; background: #000; color: #fff; font-size: 16px; margin-bottom: 12px; }
   .caixa .fechar { background: none; border: none; color: #888; width: 100%; margin-top: 10px; cursor: pointer; font-size: 14px; }
+
+  .caixa { position: relative; padding: 22px 60px 54px; }
+  .caixa > *:not(.pecas) { position: relative; z-index: 2; }
+  .pecas { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; border-radius: 14px; }
+  .peca { position: absolute; width: 54px; pointer-events: auto; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; animation: flutuar 3.2s ease-in-out infinite alternate; } .peca img { width: 100%; display: block; pointer-events: none; filter: drop-shadow(0 3px 5px rgba(0,0,0,.8)); }
+  .peca:active { cursor: grabbing; }
+  .peca.gira img { animation: girar 18s linear infinite; }
+  .peca:nth-child(2) { animation-delay: .6s; } .peca:nth-child(3) { animation-delay: 1.1s; }
+  .peca:nth-child(4) { animation-delay: .3s; } .peca:nth-child(5) { animation-delay: 1.6s; }
+  .peca:nth-child(6) { animation-delay: .9s; } .peca:nth-child(7) { animation-delay: 1.3s; }
+  @keyframes flutuar { from { translate: 0 -3px; } to { translate: 0 4px; } }
+  @keyframes girar { to { rotate: 360deg; } }
+  .dica-pecas { position: absolute; left: 0; right: 0; bottom: 8px; text-align: center; color: #777; font-size: 12px; z-index: 2; }
   .aviso { color: #ffcc33; font-size: 13px; margin-top: 10px; display: none; }
 </style>
 </head>
@@ -94,7 +107,18 @@
 
 <div class="modal" id="modal">
   <div class="caixa">
-    <h3 id="titulo"></h3>
+    <div class="pecas" aria-hidden="true">
+      <span class="peca gira" style="left:2px;top:10px"><img src="assets/pecas-reais/cassete.png" alt=""></span>
+      <span class="peca" style="right:2px;top:64px;width:50px"><img src="assets/pecas-reais/chave-boca.png" alt=""></span>
+      <span class="peca gira" style="left:2px;top:170px"><img src="assets/pecas-reais/pedivela.png" alt=""></span>
+      <span class="peca" style="right:2px;top:240px"><img src="assets/pecas-reais/alicate.png" alt=""></span>
+      <span class="peca gira" style="left:2px;top:330px"><img src="assets/pecas-reais/disco-freio.png" alt=""></span>
+      <span class="peca" style="right:2px;top:410px;width:50px"><img src="assets/pecas-reais/chaves-allen.png" alt=""></span>
+      <span class="peca" style="left:6px;bottom:14px;width:48px"><img src="assets/pecas-reais/chave-phillips.png" alt=""></span>
+      <span class="peca" style="right:4px;bottom:12px"><img src="assets/pecas-reais/cambio.png" alt=""></span>
+    </div>
+    <div class="dica-pecas">Arraste as peças</div>
+        <h3 id="titulo"></h3>
     <p id="instrucao">Crie seu cadastro: digite seu e-mail. Enviaremos um código para ele — é para esse e-mail que o PDF vai.</p>
     <input type="email" id="email" placeholder="seu@email.com" autocomplete="email">
     <input type="text" id="codigo" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="Código de 6 dígitos enviado ao seu e-mail" style="display:none">
@@ -238,6 +262,37 @@ async function liberarCupom() {
     document.getElementById('btnLiberar').disabled = true;
   } catch (e) { aviso.textContent = e.message || 'Ocorreu um erro. Tente novamente.'; }
 }
+
+// Peças soltas: arrastar e largar; nunca ficam por cima das palavras.
+document.querySelectorAll('.peca').forEach(function(peca) {
+  var caixa = peca.closest('.caixa'), inicio = null, casa = null;
+  peca.addEventListener('pointerdown', function(e) {
+    var r = peca.getBoundingClientRect(), c = caixa.getBoundingClientRect();
+    casa = { left: r.left - c.left, top: r.top - c.top };
+    inicio = { x: e.clientX, y: e.clientY, left: casa.left, top: casa.top };
+    peca.setPointerCapture(e.pointerId); e.preventDefault();
+  });
+  peca.addEventListener('pointermove', function(e) {
+    if (!inicio) return;
+    var c = caixa.getBoundingClientRect();
+    var x = Math.max(0, Math.min(c.width - peca.offsetWidth, inicio.left + e.clientX - inicio.x));
+    var y = Math.max(0, Math.min(c.height - peca.offsetHeight, inicio.top + e.clientY - inicio.y));
+    peca.style.left = x + 'px'; peca.style.top = y + 'px';
+    peca.style.right = 'auto'; peca.style.bottom = 'auto';
+  });
+  function largar() {
+    if (!inicio) return; inicio = null;
+    var r = peca.getBoundingClientRect(), sobrePalavra = false;
+    caixa.querySelectorAll('h3,p,input,button,.cupom').forEach(function(el) {
+      if (el.offsetParent === null) return;
+      var t = el.getBoundingClientRect();
+      if (r.left < t.right && r.right > t.left && r.top < t.bottom && r.bottom > t.top) sobrePalavra = true;
+    });
+    if (sobrePalavra) { peca.style.left = casa.left + 'px'; peca.style.top = casa.top + 'px'; }
+  }
+  peca.addEventListener('pointerup', largar);
+  peca.addEventListener('pointercancel', largar);
+});
 document.getElementById('modal').addEventListener('click', function(e) {
   if (e.target === this) fechar();
 });
