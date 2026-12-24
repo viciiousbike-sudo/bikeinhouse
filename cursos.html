@@ -151,12 +151,15 @@
       <button class="comprar opcao barganha" onclick="mostrarBarganha()">Barganhar: compartilhar e ganhar o curso</button>
     </div>
     <div id="painelBarganha" style="display:none">
-      <p style="margin-top:16px">Compartilhe o aplicativo <b>1 vez no seu feed do Facebook</b> e ganhe um cupom que libera os <b>4 módulos sem pagamento</b>. Um cupom por e-mail.</p>
+      <p style="margin-top:16px">Compartilhe o aplicativo <b>1 vez no seu feed do Facebook ou 1 vez no feed do Instagram</b> e ganhe um cupom que libera os <b>4 módulos sem pagamento</b>. Um cupom por e-mail.</p>
+      <p><b>Regra do Instagram:</b> tem que mandar <b>no feed</b> (publicação no perfil), não no story. Ao tocar no botão do Instagram, escolha o Instagram na tela do celular e publique no feed.</p>
       <img src="assets/compartilhar/arte-compartilhamento.png" alt="BikeIn'House — oficina domiciliar em Porto Alegre, loja e curso para todo o Brasil" style="width:100%;border-radius:10px;border:1px solid #66ff33;margin-bottom:12px">
       <p>Este é o material que vai ser compartilhado, com este texto pronto:</p>
       <p id="textoCompartilhar" style="background:#000;border:1px solid #444;border-radius:10px;padding:12px">BikeIn'House — Oficina domiciliar em Porto Alegre. Venda de materiais para atletas de alto e médio padrão por meio de lojas patrocinadoras, para todo o Brasil. Formação técnica e curso da área com certificação assinada, para todo o Brasil. https://www.bikeinhousee.com.br/</p>
       <button class="comprar opcao barganha" id="btnFacebook" onclick="compartilharFacebook()">Compartilhar no meu feed do Facebook — 0 de 1</button>
       <p id="contadorFacebook">Facebook: 0 de 1 compartilhamento</p>
+      <button class="comprar opcao barganha" id="btnInstagram" onclick="compartilharInstagram()" disabled>Preparando a imagem do feed do Instagram...</button>
+      <p id="contadorInstagram">Instagram (feed): 0 de 1 compartilhamento</p>
       <button class="comprar opcao" id="btnLiberar" onclick="liberarCupom()" disabled>Liberar meu cupom</button>
       <div id="resultadoCupom"></div>
     </div>
@@ -169,6 +172,8 @@
 var modulo = '';
 var codigoEnviado = false;
 var cliquesFacebook = 0;
+var cliquesInstagram = 0;
+var arquivoInstagram = null;
 var SERVIDOR = 'https://bikeinhouse-curso.bikeinhouse.workers.dev';
 var LINK_APLICATIVO = 'https://www.bikeinhousee.com.br/';
 var TEXTO_COMPARTILHAR = "BikeIn'House — Oficina domiciliar em Porto Alegre. Venda de materiais para atletas de alto e médio padrão por meio de lojas patrocinadoras, para todo o Brasil. Formação técnica e curso da área com certificação assinada, para todo o Brasil. " + LINK_APLICATIVO;
@@ -181,6 +186,7 @@ function abrir(id, nome) {
   modulo = id;
   codigoEnviado = false;
   cliquesFacebook = 0;
+  cliquesInstagram = 0;
   document.getElementById('titulo').textContent = nome + ' — R$ 29,99';
   document.getElementById('codigo').value = '';
   document.getElementById('codigo').style.display = 'none';
@@ -192,6 +198,9 @@ function abrir(id, nome) {
   document.getElementById('resultadoCupom').innerHTML = '';
   document.getElementById('contadorFacebook').textContent = 'Facebook: 0 de 1 compartilhamento';
   document.getElementById('btnFacebook').textContent = 'Compartilhar no meu feed do Facebook — 0 de 1';
+  document.getElementById('contadorInstagram').textContent = 'Instagram (feed): 0 de 1 compartilhamento';
+  document.getElementById('btnInstagram').textContent = arquivoInstagram ? 'Compartilhar no feed do Instagram — 0 de 1' : 'Preparando a imagem do feed do Instagram...';
+  document.getElementById('btnInstagram').disabled = !arquivoInstagram;
   document.getElementById('btnLiberar').disabled = true;
   document.getElementById('aviso').textContent = '';
   document.getElementById('aviso').style.display = 'none';
@@ -245,11 +254,12 @@ async function pagar() {
   } catch (e) { aviso.textContent = e.message || 'Ocorreu um erro. Tente novamente.'; }
 }
 function mostrarBarganha() {
+  prepararImagemInstagram();
   document.getElementById('painelBarganha').style.display = 'block';
   document.getElementById('painelBarganha').scrollIntoView({ behavior: 'smooth' });
 }
 function conferirBarganha() {
-  document.getElementById('btnLiberar').disabled = !(cliquesFacebook >= 1);
+  document.getElementById('btnLiberar').disabled = !(cliquesFacebook >= 1 || cliquesInstagram >= 1);
 }
 function compartilharFacebook() {
   copiarTextoCompartilhar();
@@ -261,6 +271,43 @@ function compartilharFacebook() {
     : 'Compartilhar no meu feed do Facebook — ' + cliquesFacebook + ' de 1';
   conferirBarganha();
 }
+// Instagram sem baixar nada: a imagem pronta do feed (1080x1080) é compartilhada pelo
+// próprio celular. Precisa estar carregada ANTES do toque, senão o
+// navegador bloqueia a abertura da tela de compartilhamento.
+async function prepararImagemInstagram() {
+  if (arquivoInstagram) return;
+  try {
+    var resposta = await fetch('assets/compartilhar/instagram-feed.png');
+    if (!resposta.ok) throw new Error('imagem não carregou');
+    var blob = await resposta.blob();
+    arquivoInstagram = new File([blob], 'bikeinhouse-feed.png', { type: 'image/png' });
+    var btn = document.getElementById('btnInstagram');
+    if (navigator.share && navigator.canShare && navigator.canShare({ files: [arquivoInstagram] })) {
+      btn.disabled = false;
+      btn.textContent = cliquesInstagram >= 1 ? '✓ Instagram — 1 de 1 compartilhamento no feed' : 'Compartilhar no feed do Instagram — 0 de 1';
+    } else {
+      btn.textContent = 'Instagram: só pelo celular';
+    }
+  } catch (e) {
+    document.getElementById('btnInstagram').textContent = 'Instagram: imagem não carregou';
+  }
+}
+async function compartilharInstagram() {
+  var aviso = document.getElementById('aviso');
+  if (!arquivoInstagram) { prepararImagemInstagram(); return; }
+  try {
+    await navigator.share({ files: [arquivoInstagram], title: "BikeIn'House", text: TEXTO_COMPARTILHAR });
+    if (cliquesInstagram < 1) cliquesInstagram++;
+    document.getElementById('contadorInstagram').textContent = 'Instagram (feed): ' + cliquesInstagram + ' de 1 compartilhamento';
+    document.getElementById('btnInstagram').textContent = '✓ Instagram — 1 de 1 compartilhamento no feed';
+    conferirBarganha();
+  } catch (e) {
+    if (!e || e.name !== 'AbortError') {
+      aviso.style.display = 'block';
+      aviso.textContent = 'Não abriu o compartilhamento neste aparelho. Use o Facebook ou tente pelo celular.';
+    }
+  }
+}
 async function liberarCupom() {
   var aviso = document.getElementById('aviso');
   var d0 = dados();
@@ -268,7 +315,7 @@ async function liberarCupom() {
   aviso.textContent = 'Liberando seu cupom...';
   try {
     var d = await chamar('/api/compartilhar/liberar', { email: d0.email, codigo: d0.codigo,
-      modulo: modulo, facebook: cliquesFacebook });
+      modulo: modulo, facebook: cliquesFacebook, instagram: cliquesInstagram });
     aviso.textContent = d.mensagem || 'Cupom liberado.';
     document.getElementById('resultadoCupom').innerHTML =
       '<div class="cupom">Seu cupom:<br><b>' + d.cupom + '</b></div>' +
