@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Cursos BikeIn'House — Diagnósticos de bicicleta, patinete e scooter elétricos</title>
 <meta name="description" content="Guias técnicos de diagnóstico de bicicleta, patinete e scooter elétricos da BikeIn'House, oficina de bicicletas a domicílio em Porto Alegre. R$ 29,99 cada módulo.">
+<meta property="og:title" content="Cursos BikeIn'House">
+<meta property="og:description" content="Oficina domiciliar em Porto Alegre. Venda de materiais para atletas de alto e médio padrão por meio de lojas patrocinadoras, para todo o Brasil. Formação técnica e curso da área com certificação assinada, para todo o Brasil.">
+<meta property="og:image" content="https://www.bikeinhousee.com.br/assets/compartilhar/arte-compartilhamento.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { background: #000; color: #fff; font-family: Arial, Helvetica, sans-serif; }
@@ -147,11 +152,17 @@
     </div>
     <div id="painelBarganha" style="display:none">
       <p style="margin-top:16px">Compartilhe o aplicativo <b>5 vezes em grupos no Facebook</b> ou <b>1 vez no Instagram</b> e ganhe um cupom que libera os <b>4 módulos sem pagamento</b>. Um cupom por e-mail.</p>
+      <img src="assets/compartilhar/arte-compartilhamento.png" alt="BikeIn'House — oficina domiciliar em Porto Alegre, loja e curso para todo o Brasil" style="width:100%;border-radius:10px;border:1px solid #66ff33;margin-bottom:12px">
+      <p>Este é o material que vai ser compartilhado, com este texto pronto:</p>
+      <p id="textoCompartilhar" style="background:#000;border:1px solid #444;border-radius:10px;padding:12px">BikeIn'House — Oficina domiciliar em Porto Alegre. Venda de materiais para atletas de alto e médio padrão por meio de lojas patrocinadoras, para todo o Brasil. Formação técnica e curso da área com certificação assinada, para todo o Brasil. https://www.bikeinhousee.com.br/</p>
       <button class="comprar opcao barganha" id="btnFacebook" onclick="compartilharFacebook()">Compartilhar em grupos no Facebook — 0 de 5</button>
       <p id="contadorFacebook">Facebook: 0 de 5 compartilhamentos</p>
       <button class="comprar opcao barganha" id="btnInstagram" onclick="compartilharInstagram()">Compartilhar no Instagram — 0 de 1</button>
       <p id="contadorInstagram">Instagram: 0 de 1 compartilhamento</p>
-      <p id="dicaInstagram" style="display:none">O link do aplicativo foi copiado. Cole o link no seu story ou na sua publicação do Instagram e volte para esta página.</p>
+      <p>Para o Instagram, baixe a imagem pronta, poste no story ou no feed e cole o texto que foi copiado:</p>
+      <a class="comprar opcao barganha" href="assets/compartilhar/instagram-story.png" download="bikeinhouse-story.png" style="display:block;text-align:center;text-decoration:none;box-sizing:border-box">Baixar imagem para o story</a>
+      <a class="comprar opcao barganha" href="assets/compartilhar/instagram-feed.png" download="bikeinhouse-feed.png" style="display:block;text-align:center;text-decoration:none;box-sizing:border-box">Baixar imagem para o feed</a>
+      <p id="dicaInstagram" style="display:none">Texto e link copiados. Poste a imagem baixada no Instagram, cole o texto e volte para esta página.</p>
       <button class="comprar opcao" id="btnLiberar" onclick="liberarCupom()" disabled>Liberar meu cupom</button>
       <div id="resultadoCupom"></div>
     </div>
@@ -167,6 +178,12 @@ var cliquesFacebook = 0;
 var clicouInstagram = false;
 var SERVIDOR = 'https://bikeinhouse-curso.bikeinhouse.workers.dev';
 var LINK_APLICATIVO = 'https://www.bikeinhousee.com.br/';
+var TEXTO_COMPARTILHAR = "BikeIn'House — Oficina domiciliar em Porto Alegre. Venda de materiais para atletas de alto e médio padrão por meio de lojas patrocinadoras, para todo o Brasil. Formação técnica e curso da área com certificação assinada, para todo o Brasil. " + LINK_APLICATIVO;
+function copiarTextoCompartilhar() {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(TEXTO_COMPARTILHAR).catch(function() {});
+  }
+}
 function abrir(id, nome) {
   modulo = id;
   codigoEnviado = false;
@@ -245,7 +262,8 @@ function conferirBarganha() {
   document.getElementById('btnLiberar').disabled = !(cliquesFacebook >= 5 || clicouInstagram);
 }
 function compartilharFacebook() {
-  window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(LINK_APLICATIVO), '_blank');
+  copiarTextoCompartilhar();
+  window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(LINK_APLICATIVO) + '&quote=' + encodeURIComponent(TEXTO_COMPARTILHAR), '_blank');
   if (cliquesFacebook < 5) cliquesFacebook++;
   document.getElementById('contadorFacebook').textContent = 'Facebook: ' + cliquesFacebook + ' de 5 compartilhamentos';
   document.getElementById('btnFacebook').textContent = cliquesFacebook >= 5
@@ -254,14 +272,12 @@ function compartilharFacebook() {
   conferirBarganha();
 }
 function compartilharInstagram() {
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(LINK_APLICATIVO).catch(function() {});
-  }
+  copiarTextoCompartilhar();
   window.open('https://www.instagram.com/bikeinhousee/', '_blank');
   document.getElementById('dicaInstagram').style.display = 'block';
   clicouInstagram = true;
   document.getElementById('contadorInstagram').textContent = 'Instagram: 1 de 1 compartilhamento';
-  document.getElementById('btnInstagram').textContent = '✓ Instagram — 1 de 1, link copiado, cole no story';
+  document.getElementById('btnInstagram').textContent = '✓ Instagram — 1 de 1, texto copiado, poste a imagem';
   conferirBarganha();
 }
 async function liberarCupom() {
