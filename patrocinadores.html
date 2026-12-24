@@ -25,7 +25,15 @@ button{width:100%;padding:15px;border:0;border-radius:12px;background:#26302b;co
 .notice strong{color:#f8fafc}
 .back{display:inline-block;margin-top:20px;color:#22c55e;font-weight:800;text-decoration:none}
 .back:focus-visible{outline:3px solid #22c55e;outline-offset:4px;border-radius:6px}
-</style>
+
+    /* Botões flutuantes fixos das redes sociais (Facebook e Instagram) */
+    .redes-flutuantes{position:fixed;left:calc(14px + env(safe-area-inset-left));bottom:calc(14px + env(safe-area-inset-bottom));z-index:9000;display:flex;flex-direction:column;gap:10px}
+    .redes-flutuantes a{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.6),0 0 12px rgba(74,222,128,.25);border:2px solid rgba(255,255,255,.85);-webkit-tap-highlight-color:transparent;transition:transform .15s ease}
+    .redes-flutuantes a:active{transform:scale(.94)}
+    .redes-flutuantes .btn-instagram-flutuante{background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)}
+    .redes-flutuantes .btn-facebook-flutuante{background:#1877f2}
+    .redes-flutuantes svg{width:27px;height:27px;display:block}
+  </style>
 </head>
 <body>
 <main class="card">
@@ -48,5 +56,10 @@ button{width:100%;padding:15px;border:0;border-radius:12px;background:#26302b;co
 </div>
 <a class="back" href="index.html">← Voltar ao aplicativo</a>
 </main>
+
+  <nav class="redes-flutuantes" aria-label="Redes sociais BikeIn'House">
+    <a class="btn-instagram-flutuante" href="https://www.instagram.com/bikeinhousee/" target="_blank" rel="noopener" aria-label="Instagram @bikeinhousee" title="Instagram @bikeinhousee"><svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="#ffffff" stroke="none"/></svg></a>
+    <a class="btn-facebook-flutuante" href="https://www.facebook.com/bikeinhousee" target="_blank" rel="noopener" aria-label="Facebook @bikeinhousee" title="Facebook @bikeinhousee"><svg viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2.1-.1-2.1 0-3.6 1.3-3.6 3.7V11H8.3v3h2.4v7h2.8z"/></svg></a>
+  </nav>
 </body>
 </html>
