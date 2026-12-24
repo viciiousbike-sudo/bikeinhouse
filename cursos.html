@@ -41,7 +41,8 @@
 
   .caixa { position: relative; padding: 22px 56px; }
   .caixa > *:not(.pecas) { position: relative; z-index: 2; }
-  .pecas { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; border-radius: 14px; }
+  .pecas { position: fixed; inset: 0; z-index: 3; pointer-events: none; overflow: hidden; }
+  .pecas.arrastando { z-index: 1; } /* durante o arrasto passa atrás das letras, nunca por cima */
   .peca { position: absolute; width: 46px; pointer-events: auto; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; animation: flutuar 3.2s ease-in-out infinite alternate; } .peca img { width: 100%; display: block; pointer-events: none; filter: drop-shadow(0 3px 5px rgba(0,0,0,.8)); }
   .peca:active { cursor: grabbing; }
   .peca.gira img { animation: girar 18s linear infinite; }
@@ -107,30 +108,30 @@
 <div class="modal" id="modal">
   <div class="caixa">
     <div class="pecas" aria-hidden="true">
-      <span class="peca gira" style="left:3px;top:8px"><img src="assets/pecas-reais/cassete.png" alt=""></span>
-      <span class="peca" style="right:3px;top:8px"><img src="assets/pecas-reais/pinca-freio.png" alt=""></span>
-      <span class="peca" style="left:3px;top:72px"><img src="assets/pecas-reais/chave-boca.png" alt=""></span>
-      <span class="peca" style="right:3px;top:72px"><img src="assets/pecas-reais/extrator-corrente.png" alt=""></span>
-      <span class="peca gira" style="left:3px;top:136px"><img src="assets/pecas-reais/corrente.png" alt=""></span>
-      <span class="peca" style="right:3px;top:136px"><img src="assets/pecas-reais/pedal.png" alt=""></span>
-      <span class="peca" style="left:3px;top:200px"><img src="assets/pecas-reais/alicate.png" alt=""></span>
-      <span class="peca" style="right:3px;top:200px"><img src="assets/pecas-reais/chaves-torx.png" alt=""></span>
-      <span class="peca gira" style="left:3px;top:264px"><img src="assets/pecas-reais/pedivela.png" alt=""></span>
-      <span class="peca" style="right:3px;top:264px"><img src="assets/pecas-reais/mesa.png" alt=""></span>
-      <span class="peca" style="left:3px;top:328px"><img src="assets/pecas-reais/bomba.png" alt=""></span>
-      <span class="peca" style="right:3px;top:328px"><img src="assets/pecas-reais/cambio.png" alt=""></span>
-      <span class="peca" style="left:3px;top:392px"><img src="assets/pecas-reais/selim.png" alt=""></span>
-      <span class="peca" style="right:3px;top:392px"><img src="assets/pecas-reais/manoplas.png" alt=""></span>
-      <span class="peca" style="left:3px;top:456px"><img src="assets/pecas-reais/chaves-allen.png" alt=""></span>
-      <span class="peca" style="right:3px;top:456px"><img src="assets/pecas-reais/torquimetro.png" alt=""></span>
-      <span class="peca gira" style="left:3px;top:520px"><img src="assets/pecas-reais/disco-freio.png" alt=""></span>
-      <span class="peca gira" style="right:3px;top:520px"><img src="assets/pecas-reais/cubo.png" alt=""></span>
-      <span class="peca" style="left:3px;top:584px"><img src="assets/pecas-reais/multimetro.png" alt=""></span>
-      <span class="peca" style="right:3px;top:584px"><img src="assets/pecas-reais/chave-raio.png" alt=""></span>
-      <span class="peca" style="left:3px;top:648px"><img src="assets/pecas-reais/camara.png" alt=""></span>
-      <span class="peca" style="right:3px;top:648px"><img src="assets/pecas-reais/extrator-cassete.png" alt=""></span>
-      <span class="peca" style="left:3px;top:712px"><img src="assets/pecas-reais/chave-phillips.png" alt=""></span>
-      <span class="peca" style="right:3px;top:712px"><img src="assets/pecas-reais/chave-fenda.png" alt=""></span>
+      <span class="peca gira" style="left:3px;top:1vh"><img src="assets/pecas-reais/cassete.png" alt=""></span>
+      <span class="peca" style="right:3px;top:1vh"><img src="assets/pecas-reais/pinca-freio.png" alt=""></span>
+      <span class="peca" style="left:3px;top:9vh"><img src="assets/pecas-reais/chave-boca.png" alt=""></span>
+      <span class="peca" style="right:3px;top:9vh"><img src="assets/pecas-reais/extrator-corrente.png" alt=""></span>
+      <span class="peca gira" style="left:3px;top:17vh"><img src="assets/pecas-reais/corrente.png" alt=""></span>
+      <span class="peca" style="right:3px;top:17vh"><img src="assets/pecas-reais/pedal.png" alt=""></span>
+      <span class="peca" style="left:3px;top:25vh"><img src="assets/pecas-reais/alicate.png" alt=""></span>
+      <span class="peca" style="right:3px;top:25vh"><img src="assets/pecas-reais/chaves-torx.png" alt=""></span>
+      <span class="peca gira" style="left:3px;top:33vh"><img src="assets/pecas-reais/pedivela.png" alt=""></span>
+      <span class="peca" style="right:3px;top:33vh"><img src="assets/pecas-reais/mesa.png" alt=""></span>
+      <span class="peca" style="left:3px;top:41vh"><img src="assets/pecas-reais/bomba.png" alt=""></span>
+      <span class="peca" style="right:3px;top:41vh"><img src="assets/pecas-reais/cambio.png" alt=""></span>
+      <span class="peca" style="left:3px;top:49vh"><img src="assets/pecas-reais/selim.png" alt=""></span>
+      <span class="peca" style="right:3px;top:49vh"><img src="assets/pecas-reais/manoplas.png" alt=""></span>
+      <span class="peca" style="left:3px;top:57vh"><img src="assets/pecas-reais/chaves-allen.png" alt=""></span>
+      <span class="peca" style="right:3px;top:57vh"><img src="assets/pecas-reais/torquimetro.png" alt=""></span>
+      <span class="peca gira" style="left:3px;top:65vh"><img src="assets/pecas-reais/disco-freio.png" alt=""></span>
+      <span class="peca gira" style="right:3px;top:65vh"><img src="assets/pecas-reais/cubo.png" alt=""></span>
+      <span class="peca" style="left:3px;top:73vh"><img src="assets/pecas-reais/multimetro.png" alt=""></span>
+      <span class="peca" style="right:3px;top:73vh"><img src="assets/pecas-reais/chave-raio.png" alt=""></span>
+      <span class="peca" style="left:3px;top:81vh"><img src="assets/pecas-reais/camara.png" alt=""></span>
+      <span class="peca" style="right:3px;top:81vh"><img src="assets/pecas-reais/extrator-cassete.png" alt=""></span>
+      <span class="peca" style="left:3px;top:89vh"><img src="assets/pecas-reais/chave-phillips.png" alt=""></span>
+      <span class="peca" style="right:3px;top:89vh"><img src="assets/pecas-reais/chave-fenda.png" alt=""></span>
     </div>
         <h3 id="titulo"></h3>
     <p id="instrucao">Crie seu cadastro: digite seu e-mail. Enviaremos um código para ele — é para esse e-mail que o PDF vai.</p>
@@ -277,32 +278,66 @@ async function liberarCupom() {
   } catch (e) { aviso.textContent = e.message || 'Ocorreu um erro. Tente novamente.'; }
 }
 
-// Peças soltas: arrastar e largar; nunca ficam por cima das palavras.
+// Peças soltas: podem ser movidas para o meio da tela inteira. Durante o
+// arrasto passam atrás das letras; ao largar, nunca ficam por cima de
+// letras, caixas digitáveis nem botões — encaixam no espaço livre mais perto.
 document.querySelectorAll('.peca').forEach(function(peca) {
-  var caixa = peca.closest('.caixa'), inicio = null, casa = null;
+  var caixa = peca.closest('.caixa'), camada = peca.closest('.pecas');
+  var inicio = null, casa = null;
+  var MARGEM = 6;
+  function protegidos() {
+    var lista = [];
+    caixa.querySelectorAll('h3,p,input,button,a,.cupom').forEach(function(el) {
+      var t = el.getBoundingClientRect(), estilo = getComputedStyle(el);
+      if (t.width > 0 && t.height > 0 && estilo.display !== 'none' && estilo.visibility !== 'hidden') lista.push(t);
+    });
+    return lista;
+  }
+  function colide(x, y) {
+    var w = peca.offsetWidth, h = peca.offsetHeight;
+    return protegidos().some(function(t) {
+      return x - MARGEM < t.right && x + w + MARGEM > t.left &&
+             y - MARGEM < t.bottom && y + h + MARGEM > t.top;
+    });
+  }
+  function limitar(x, y) {
+    return {
+      left: Math.max(0, Math.min(window.innerWidth - peca.offsetWidth, x)),
+      top: Math.max(0, Math.min(window.innerHeight - peca.offsetHeight, y))
+    };
+  }
+  function colocar(pos) {
+    peca.style.left = pos.left + 'px'; peca.style.top = pos.top + 'px';
+    peca.style.right = 'auto'; peca.style.bottom = 'auto';
+  }
+  function espacoLivrePerto(x, y) {
+    if (!colide(x, y)) return { left: x, top: y };
+    for (var raio = 8; raio <= 360; raio += 8) {
+      for (var ang = 0; ang < 360; ang += 15) {
+        var pos = limitar(x + raio * Math.cos(ang * Math.PI / 180),
+                          y + raio * Math.sin(ang * Math.PI / 180));
+        if (!colide(pos.left, pos.top)) return pos;
+      }
+    }
+    return null;
+  }
   peca.addEventListener('pointerdown', function(e) {
-    var r = peca.getBoundingClientRect(), c = caixa.getBoundingClientRect();
-    casa = { left: r.left - c.left, top: r.top - c.top };
-    inicio = { x: e.clientX, y: e.clientY, left: casa.left, top: casa.top };
+    var r = peca.getBoundingClientRect();
+    casa = { left: r.left, top: r.top };
+    inicio = { x: e.clientX, y: e.clientY, left: r.left, top: r.top };
+    camada.classList.add('arrastando');
     peca.setPointerCapture(e.pointerId); e.preventDefault();
   });
   peca.addEventListener('pointermove', function(e) {
     if (!inicio) return;
-    var c = caixa.getBoundingClientRect();
-    var x = Math.max(0, Math.min(c.width - peca.offsetWidth, inicio.left + e.clientX - inicio.x));
-    var y = Math.max(0, Math.min(c.height - peca.offsetHeight, inicio.top + e.clientY - inicio.y));
-    peca.style.left = x + 'px'; peca.style.top = y + 'px';
-    peca.style.right = 'auto'; peca.style.bottom = 'auto';
+    colocar(limitar(inicio.left + e.clientX - inicio.x, inicio.top + e.clientY - inicio.y));
   });
   function largar() {
     if (!inicio) return; inicio = null;
-    var r = peca.getBoundingClientRect(), sobrePalavra = false;
-    caixa.querySelectorAll('h3,p,input,button,.cupom').forEach(function(el) {
-      if (el.offsetParent === null) return;
-      var t = el.getBoundingClientRect();
-      if (r.left < t.right && r.right > t.left && r.top < t.bottom && r.bottom > t.top) sobrePalavra = true;
-    });
-    if (sobrePalavra) { peca.style.left = casa.left + 'px'; peca.style.top = casa.top + 'px'; }
+    camada.classList.remove('arrastando');
+    var r = peca.getBoundingClientRect();
+    var pos = espacoLivrePerto(r.left, r.top);
+    colocar(pos || casa);
   }
   peca.addEventListener('pointerup', largar);
   peca.addEventListener('pointercancel', largar);
