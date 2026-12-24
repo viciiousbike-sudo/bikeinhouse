@@ -27,7 +27,13 @@
   footer a { color: #66ff33; }
   .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.85); z-index: 10; align-items: center; justify-content: center; padding: 16px; }
   .modal.aberto { display: flex; }
-  .caixa { background: #111; border: 1px solid #66ff33; border-radius: 14px; padding: 22px; max-width: 420px; width: 100%; }
+  .caixa { background: #111; border: 1px solid #66ff33; border-radius: 14px; padding: 22px; max-width: 460px; width: 100%; max-height: 92vh; overflow-y: auto; font-size: 18px; }
+  .caixa .opcao { margin-top: 12px; }
+  .caixa .barganha { background: #fff; }
+  .caixa .comprar:disabled { background: #444; color: #bbb; }
+  .cupom { border: 2px dashed #66ff33; border-radius: 12px; padding: 16px; text-align: center; margin-top: 14px; }
+  .cupom b { font-size: 26px; color: #66ff33; word-break: break-all; }
+  .caixa a { color: #66ff33; }
   .caixa h3 { margin-bottom: 8px; }
   .caixa p { color: #ccc; font-size: 14px; margin-bottom: 14px; }
   .caixa input { width: 100%; padding: 13px; border-radius: 10px; border: 1px solid #444; background: #000; color: #fff; font-size: 16px; margin-bottom: 12px; }
@@ -38,7 +44,7 @@
 <body>
 <header>
   <h1>Cursos <span>BikeIn'House</span></h1>
-  <p>Guias técnicos de diagnóstico de bicicleta, patinete e scooter elétricos.<br>Escolha o módulo, verifique seu e-mail, pague e receba o PDF.</p>
+  <p>Guias técnicos de diagnóstico de bicicleta, patinete e scooter elétricos.<br>Escolha o módulo, crie seu cadastro com o código do e-mail e pague — ou barganhe compartilhando e ganhe o curso.</p>
 </header>
 
 <div class="grid">
@@ -89,10 +95,25 @@
 <div class="modal" id="modal">
   <div class="caixa">
     <h3 id="titulo"></h3>
-    <p>Digite seu e-mail. Enviaremos um código de verificação para ele — é para esse e-mail que o PDF vai depois do pagamento.</p>
+    <p id="instrucao">Crie seu cadastro: digite seu e-mail. Enviaremos um código para ele — é para esse e-mail que o PDF vai.</p>
     <input type="email" id="email" placeholder="seu@email.com" autocomplete="email">
     <input type="text" id="codigo" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="Código de 6 dígitos enviado ao seu e-mail" style="display:none">
     <button class="comprar" id="btnVerificar" onclick="verificar()">Enviar código</button>
+    <div id="opcoes" style="display:none">
+      <p style="margin-top:16px"><b>Cadastro confirmado. Escolha uma opção:</b></p>
+      <button class="comprar opcao" onclick="pagar()">Ir para o pagamento — R$ 29,99</button>
+      <button class="comprar opcao barganha" onclick="mostrarBarganha()">Barganhar: compartilhar e ganhar o curso</button>
+    </div>
+    <div id="painelBarganha" style="display:none">
+      <p style="margin-top:16px">Compartilhe o aplicativo <b>5 vezes em grupos no Facebook</b> ou <b>1 vez no Instagram</b> e ganhe um cupom que libera os <b>4 módulos sem pagamento</b>. Um cupom por e-mail.</p>
+      <button class="comprar opcao barganha" id="btnFacebook" onclick="compartilharFacebook()">Compartilhar em grupos no Facebook — 0 de 5</button>
+      <p id="contadorFacebook">Facebook: 0 de 5 compartilhamentos</p>
+      <button class="comprar opcao barganha" id="btnInstagram" onclick="compartilharInstagram()">Compartilhar no Instagram — 0 de 1</button>
+      <p id="contadorInstagram">Instagram: 0 de 1 compartilhamento</p>
+      <p id="dicaInstagram" style="display:none">O link do aplicativo foi copiado. Cole o link no seu story ou na sua publicação do Instagram e volte para esta página.</p>
+      <button class="comprar opcao" id="btnLiberar" onclick="liberarCupom()" disabled>Liberar meu cupom</button>
+      <div id="resultadoCupom"></div>
+    </div>
     <p class="aviso" id="aviso"></p>
     <button class="fechar" onclick="fechar()">Fechar</button>
   </div>
@@ -101,61 +122,121 @@
 <script>
 var modulo = '';
 var codigoEnviado = false;
+var cliquesFacebook = 0;
+var clicouInstagram = false;
+var SERVIDOR = 'https://bikeinhouse-curso.bikeinhouse.workers.dev';
+var LINK_APLICATIVO = 'https://www.bikeinhousee.com.br/';
 function abrir(id, nome) {
   modulo = id;
   codigoEnviado = false;
+  cliquesFacebook = 0;
+  clicouInstagram = false;
   document.getElementById('titulo').textContent = nome + ' — R$ 29,99';
   document.getElementById('codigo').value = '';
   document.getElementById('codigo').style.display = 'none';
+  document.getElementById('email').style.display = 'block';
+  document.getElementById('btnVerificar').style.display = 'block';
   document.getElementById('btnVerificar').textContent = 'Enviar código';
+  document.getElementById('opcoes').style.display = 'none';
+  document.getElementById('painelBarganha').style.display = 'none';
+  document.getElementById('resultadoCupom').innerHTML = '';
+  document.getElementById('contadorFacebook').textContent = 'Facebook: 0 de 5 compartilhamentos';
+  document.getElementById('contadorInstagram').textContent = 'Instagram: 0 de 1 compartilhamento';
+  document.getElementById('btnFacebook').textContent = 'Compartilhar em grupos no Facebook — 0 de 5';
+  document.getElementById('btnInstagram').textContent = 'Compartilhar no Instagram — 0 de 1';
+  document.getElementById('btnLiberar').disabled = true;
   document.getElementById('aviso').textContent = '';
   document.getElementById('aviso').style.display = 'none';
   document.getElementById('modal').classList.add('aberto');
 }
 function fechar() { document.getElementById('modal').classList.remove('aberto'); }
+function dados() {
+  return { email: document.getElementById('email').value.trim(),
+           codigo: document.getElementById('codigo').value.trim() };
+}
+async function chamar(rota, corpo) {
+  var r = await fetch(SERVIDOR + rota, { method: 'POST',
+    headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpo) });
+  var d = await r.json().catch(function() { return {}; });
+  if (!r.ok) throw new Error(d.erro || d.error || 'Ocorreu um erro. Tente novamente.');
+  return d;
+}
 async function verificar() {
-  var email = document.getElementById('email').value.trim();
-  var codigoEl = document.getElementById('codigo');
   var aviso = document.getElementById('aviso');
+  var d0 = dados();
   aviso.style.display = 'block';
-  if (!email || !email.includes('@')) {
-    aviso.textContent = 'Informe um e-mail válido.';
-    return;
-  }
+  if (!d0.email || !d0.email.includes('@')) { aviso.textContent = 'Informe um e-mail válido.'; return; }
   try {
     if (!codigoEnviado) {
       aviso.textContent = 'Enviando código...';
-      var r = await fetch('https://bikeinhouse-curso.bikeinhouse.workers.dev/api/codigo', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: email, modulo: modulo })
-      });
-      var d = await r.json().catch(function() { return {}; });
-      if (!r.ok) throw new Error(d.erro || d.error || 'Não foi possível enviar o código. Tente novamente.');
+      await chamar('/api/codigo', { email: d0.email, modulo: modulo });
       codigoEnviado = true;
-      codigoEl.style.display = 'block';
-      codigoEl.focus();
-      document.getElementById('btnVerificar').textContent = 'Confirmar código e pagar';
-      aviso.textContent = 'Enviamos um código de 6 dígitos para o seu e-mail.';
+      document.getElementById('codigo').style.display = 'block';
+      document.getElementById('codigo').focus();
+      document.getElementById('btnVerificar').textContent = 'Confirmar código';
+      aviso.textContent = 'Enviamos um código de 6 dígitos para o seu e-mail. Digite o código aqui.';
       return;
     }
-    var codigo = codigoEl.value.trim();
-    if (!/^\d{6}$/.test(codigo)) {
-      aviso.textContent = 'Informe o código de 6 dígitos.';
-      return;
-    }
-    aviso.textContent = 'Verificando...';
-    var r2 = await fetch('https://bikeinhouse-curso.bikeinhouse.workers.dev/api/comprar', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: email, modulo: modulo, codigo: codigo })
-    });
-    var d2 = await r2.json().catch(function() { return {}; });
-    if (!r2.ok || !d2.checkoutLink) throw new Error(d2.erro || d2.error || 'Não foi possível iniciar o pagamento. Tente novamente.');
-    location.href = d2.checkoutLink;
-  } catch (e) {
-    aviso.textContent = e.message || 'Algo deu errado. Tente novamente.';
+    if (!/^\d{6}$/.test(d0.codigo)) { aviso.textContent = 'Informe o código de 6 dígitos.'; return; }
+    aviso.textContent = 'Confirmando o código...';
+    await chamar('/api/verificar-codigo', { email: d0.email, modulo: modulo, codigo: d0.codigo });
+    document.getElementById('btnVerificar').style.display = 'none';
+    document.getElementById('opcoes').style.display = 'block';
+    aviso.textContent = 'Código confirmado.';
+  } catch (e) { aviso.textContent = e.message || 'Ocorreu um erro. Tente novamente.'; }
+}
+async function pagar() {
+  var aviso = document.getElementById('aviso');
+  var d0 = dados();
+  aviso.style.display = 'block';
+  aviso.textContent = 'Abrindo o pagamento...';
+  try {
+    var d = await chamar('/api/comprar', { email: d0.email, modulo: modulo, codigo: d0.codigo });
+    if (!d.checkoutLink) throw new Error('Não foi possível iniciar o pagamento. Tente novamente.');
+    location.href = d.checkoutLink;
+  } catch (e) { aviso.textContent = e.message || 'Ocorreu um erro. Tente novamente.'; }
+}
+function mostrarBarganha() {
+  document.getElementById('painelBarganha').style.display = 'block';
+  document.getElementById('painelBarganha').scrollIntoView({ behavior: 'smooth' });
+}
+function conferirBarganha() {
+  document.getElementById('btnLiberar').disabled = !(cliquesFacebook >= 5 || clicouInstagram);
+}
+function compartilharFacebook() {
+  window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(LINK_APLICATIVO), '_blank');
+  if (cliquesFacebook < 5) cliquesFacebook++;
+  document.getElementById('contadorFacebook').textContent = 'Facebook: ' + cliquesFacebook + ' de 5 compartilhamentos';
+  document.getElementById('btnFacebook').textContent = cliquesFacebook >= 5
+    ? '✓ Facebook — 5 de 5 compartilhamentos em grupos'
+    : 'Compartilhar em grupos no Facebook — ' + cliquesFacebook + ' de 5';
+  conferirBarganha();
+}
+function compartilharInstagram() {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(LINK_APLICATIVO).catch(function() {});
   }
+  window.open('https://www.instagram.com/bikeinhousee/', '_blank');
+  document.getElementById('dicaInstagram').style.display = 'block';
+  clicouInstagram = true;
+  document.getElementById('contadorInstagram').textContent = 'Instagram: 1 de 1 compartilhamento';
+  document.getElementById('btnInstagram').textContent = '✓ Instagram — 1 de 1, link copiado, cole no story';
+  conferirBarganha();
+}
+async function liberarCupom() {
+  var aviso = document.getElementById('aviso');
+  var d0 = dados();
+  aviso.style.display = 'block';
+  aviso.textContent = 'Liberando seu cupom...';
+  try {
+    var d = await chamar('/api/compartilhar/liberar', { email: d0.email, codigo: d0.codigo,
+      modulo: modulo, facebook: cliquesFacebook, instagram: clicouInstagram });
+    aviso.textContent = d.mensagem || 'Cupom liberado.';
+    document.getElementById('resultadoCupom').innerHTML =
+      '<div class="cupom">Seu cupom:<br><b>' + d.cupom + '</b></div>' +
+      '<p>Resgate os 4 módulos aqui, com o mesmo e-mail: <a href="' + d.resgatar + '">' + d.resgatar + '</a></p>';
+    document.getElementById('btnLiberar').disabled = true;
+  } catch (e) { aviso.textContent = e.message || 'Ocorreu um erro. Tente novamente.'; }
 }
 document.getElementById('modal').addEventListener('click', function(e) {
   if (e.target === this) fechar();
