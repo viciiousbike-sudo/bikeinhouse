@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cursos BikeIn'House — Diagnósticos de Bike Elétrica</title>
+<meta name="description" content="Guias técnicos de diagnósticos de bike elétrica e moto elétrica da BikeIn'House, oficina de bicicletas a domicílio em Porto Alegre. R$ 29,99 cada módulo.">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #000; color: #fff; font-family: Arial, Helvetica, sans-serif; }
+  header { text-align: center; padding: 28px 16px 8px; }
+  header h1 { font-size: 28px; }
+  header h1 span { color: #66ff33; }
+  header p { color: #ccc; margin-top: 8px; font-size: 15px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; max-width: 1100px; margin: 24px auto; padding: 0 16px; }
+  .card { background: #111; border: 1px solid #66ff33; border-radius: 14px; overflow: hidden; }
+  .card img { width: 100%; display: block; }
+  .card .info { padding: 14px; }
+  .card h2 { font-size: 17px; margin-bottom: 6px; }
+  .card p { color: #bbb; font-size: 13px; margin-bottom: 10px; }
+  .preco { font-size: 24px; font-weight: bold; color: #66ff33; margin-bottom: 12px; }
+  .comprar { display: block; width: 100%; background: #66ff33; color: #000; border: none; border-radius: 10px; padding: 14px; font-size: 16px; font-weight: bold; cursor: pointer; }
+  .comprar:active { opacity: .8; }
+  footer { text-align: center; color: #888; font-size: 13px; padding: 24px 16px 36px; }
+  footer a { color: #66ff33; }
+  .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.85); z-index: 10; align-items: center; justify-content: center; padding: 16px; }
+  .modal.aberto { display: flex; }
+  .caixa { background: #111; border: 1px solid #66ff33; border-radius: 14px; padding: 22px; max-width: 420px; width: 100%; }
+  .caixa h3 { margin-bottom: 8px; }
+  .caixa p { color: #ccc; font-size: 14px; margin-bottom: 14px; }
+  .caixa input { width: 100%; padding: 13px; border-radius: 10px; border: 1px solid #444; background: #000; color: #fff; font-size: 16px; margin-bottom: 12px; }
+  .caixa .fechar { background: none; border: none; color: #888; width: 100%; margin-top: 10px; cursor: pointer; font-size: 14px; }
+  .aviso { color: #ffcc33; font-size: 13px; margin-top: 10px; display: none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Cursos <span>BikeIn'House</span></h1>
+  <p>Guias técnicos de diagnósticos de bike elétrica e moto elétrica.<br>Escolha o módulo, verifique seu e-mail, pague e receba o PDF.</p>
+</header>
+
+<div class="grid">
+  <div class="card">
+    <img src="assets/curso-capa-parte-1.jpg" alt="Capa 120 Diagnósticos Moto Elétrica — Parte 1">
+    <div class="info">
+      <h2>120 Diagnósticos — Parte 1</h2>
+      <p>Moto elétrica: bateria, motor, eletrônica e suspensão. 55 páginas.</p>
+      <div class="preco">R$ 29,99</div>
+      <button class="comprar" onclick="abrir('parte-1','120 Diagnósticos — Parte 1')">Comprar</button>
+    </div>
+  </div>
+  <div class="card">
+    <img src="assets/curso-capa-parte-2.jpg" alt="Capa 120 Diagnósticos Moto Elétrica — Parte 2">
+    <div class="info">
+      <h2>120 Diagnósticos — Parte 2</h2>
+      <p>Diagnóstico elétrico com multímetro, passo a passo. 54 páginas.</p>
+      <div class="preco">R$ 29,99</div>
+      <button class="comprar" onclick="abrir('parte-2','120 Diagnósticos — Parte 2')">Comprar</button>
+    </div>
+  </div>
+  <div class="card">
+    <img src="assets/curso-capa-parte-3.jpg" alt="Capa 120 Diagnósticos Moto Elétrica — Parte 3">
+    <div class="info">
+      <h2>120 Diagnósticos — Parte 3</h2>
+      <p>Motor, controlador e testes elétricos. 54 páginas.</p>
+      <div class="preco">R$ 29,99</div>
+      <button class="comprar" onclick="abrir('parte-3','120 Diagnósticos — Parte 3')">Comprar</button>
+    </div>
+  </div>
+  <div class="card">
+    <img src="assets/curso-capa-montagem.jpg" alt="Capa 30 Diagnósticos Montagem e Kit Elétrico">
+    <div class="info">
+      <h2>30 Diagnósticos — Montagem e Kit</h2>
+      <p>Montagem correta e diagnóstico de kit elétrico. 39 páginas.</p>
+      <div class="preco">R$ 29,99</div>
+      <button class="comprar" onclick="abrir('montagem','30 Diagnósticos — Montagem e Kit')">Comprar</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  BikeIn'House — Oficina de bicicletas a domicílio • Porto Alegre<br>
+  <a href="https://www.bikeinhousee.com.br/">www.bikeinhousee.com.br</a>
+</footer>
+
+<div class="modal" id="modal">
+  <div class="caixa">
+    <h3 id="titulo"></h3>
+    <p>Digite seu e-mail. Enviaremos um código de verificação para ele — é para esse e-mail que o PDF vai depois do pagamento.</p>
+    <input type="email" id="email" placeholder="seu@email.com" autocomplete="email">
+    <button class="comprar" onclick="verificar()">Enviar código</button>
+    <p class="aviso" id="aviso">Vendas abrindo em breve. Volte daqui a pouco!</p>
+    <button class="fechar" onclick="fechar()">Fechar</button>
+  </div>
+</div>
+
+<script>
+  var modulo = '';
+  function abrir(id, nome) {
+    modulo = id;
+    document.getElementById('titulo').textContent = nome + ' — R$ 29,99';
+    document.getElementById('modal').classList.add('aberto');
+  }
+  function fechar() { document.getElementById('modal').classList.remove('aberto'); }
+  function verificar() {
+    // Ligação com o servidor de verificação/pagamento entra aqui.
+    document.getElementById('aviso').style.display = 'block';
+  }
+</script>
+</body>
+</html>
