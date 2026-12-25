@@ -253,7 +253,7 @@ async function pagar() {
   } catch (e) { aviso.textContent = e.message || 'Ocorreu um erro. Tente novamente.'; }
 }
 function mostrarDownloads(destino, d) {
-  (d.downloads || []).forEach(function(x) {
+  var html = ''; (d.downloads || []).forEach(function(x) {
     html += '<p><a href="' + x.download + '">Baixar: ' + x.titulo + '</a></p>';
   });
   document.getElementById(destino).innerHTML = html;
