@@ -349,7 +349,7 @@ export default {
       // (cliques confirmados na página; a rede social não confirma
       // para nós a conclusão do compartilhamento) e recebe um cupom de
       // isenção gerado na hora, de uso único, um por e-mail verificado.
-      if (url.pathname === "/api/barganha-status" && req.method === "POST") { const { email, codigo, modulo } = await corpo(req); if (!emailOk(email) || !/^\d{6}$/.test(codigo || "")) return R({ erro: "Dados inválidos." }, 422); const linha = await conferirCodigoVerificacao(env, email, MODULOS[modulo] ? modulo : "compartilhar", codigo); if (!linha) return R({ erro: "Código de verificação incorreto ou expirado." }, 422); const total = await env.DB.prepare("SELECT COUNT(*) AS total FROM compartilhamentos").first(); const jaTem = await env.DB.prepare("SELECT email FROM compartilhamentos WHERE email = ?").bind(email.toLowerCase()).first(); const usados = total ? total.total : 0; return R({ ok: true, restantes: Math.max(0, 50 - usados), esgotado: usados >= 50, jaTem: !!jaTem }); } if (url.pathname === "/api/compartilhar/codigo" && req.method === "POST") {
+      if (url.pathname === "/api/barganha-status" && req.method === "POST") { const { email, codigo, modulo } = await corpo(req); if (!emailOk(email) || !/^\d{6}$/.test(codigo || "")) return R({ erro: "Dados inválidos." }, 422); const linha = await conferirCodigoVerificacao(env, email, MODULOS[modulo] ? modulo : "compartilhar", codigo); if (!linha) return R({ erro: "Código de verificação incorreto ou expirado." }, 422); const total = await env.DB.prepare("SELECT COUNT(*) AS total FROM compartilhamentos").first(); const jaTem = await env.DB.prepare("SELECT email FROM compartilhamentos WHERE email = ?").bind(email.toLowerCase()).first(); const usados = total ? total.total : 0; return R({ ok: true, restantes: Math.max(0, 50 - usados), esgotado: usados >= 150, jaTem: !!jaTem }); } if (url.pathname === "/api/compartilhar/codigo" && req.method === "POST") {
         const { email } = await corpo(req);
         if (!emailOk(email)) return R({ erro: "E-mail inválido." }, 422);
         const jaTem = await env.DB.prepare("SELECT email FROM compartilhamentos WHERE email=?")
@@ -380,7 +380,7 @@ export default {
           const candidato = gerarCodigoTicket();
           const id = crypto.randomUUID();
           try {
-            const insercaoCompartilhamento = await env.DB.prepare("INSERT INTO compartilhamentos(email,ticket_id,criado_em) SELECT ?,?,? WHERE (SELECT COUNT(*) FROM compartilhamentos) < 50")
+            const insercaoCompartilhamento = await env.DB.prepare("INSERT INTO compartilhamentos(email,ticket_id,criado_em) SELECT ?,?,? WHERE (SELECT COUNT(*) FROM compartilhamentos) < 150")
               .bind(emailNorm, id, agora()).run(); if (!insercaoCompartilhamento.meta || insercaoCompartilhamento.meta.changes !== 1) return R({ erro: "Os 50 tickets da barganha já foram resgatados.", esgotado: true, restantes: 0 }, 422);
           } catch {
             return R({ erro: "Este e-mail já recebeu o cupom de isenção pelo compartilhamento. Confira sua caixa de entrada e a pasta de spam." }, 409);
