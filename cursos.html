@@ -539,24 +539,7 @@ document.getElementById('modal').addEventListener('click', function(e) {
   if (e.target === this) fechar();
 });
 </script>
-  <!-- MUSICA DE FUNDO: mesma da pagina inicial, continua no curso -->
-  <audio id="musica-fundo" src="assets/musica-bikeinhouse.mp3" loop preload="auto"></audio>
-  <button id="btn-musica" type="button" aria-label="Pausar música" aria-pressed="false" title="Pausar música">
-    <svg id="icone-pausar" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1"/><rect x="14" y="4" width="5" height="16" rx="1"/></svg>
-    <svg id="icone-tocar" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display:none"><polygon points="6 3 20 12 6 21 6 3"/></svg>
-  </button>
-  <script>
-    (function(){
-      var audio=document.getElementById('musica-fundo'),btn=document.getElementById('btn-musica');
-      var ip=document.getElementById('icone-pausar'),it=document.getElementById('icone-tocar'),iniciou=false;
-      function atualizar(){var t=!audio.paused;ip.style.display=t?'':'none';it.style.display=t?'none':'';btn.setAttribute('aria-label',t?'Pausar música':'Retomar música');btn.setAttribute('title',t?'Pausar música':'Retomar música');btn.setAttribute('aria-pressed',t?'false':'true');}
-      function iniciar(){if(iniciou)return;var pr=audio.play();if(pr&&pr.then)pr.then(function(){iniciou=true;btn.classList.add('visivel');atualizar();document.removeEventListener('pointerdown',iniciar);document.removeEventListener('click',iniciar);document.removeEventListener('keydown',iniciar);}).catch(function(){});}
-      document.addEventListener('pointerdown',iniciar);document.addEventListener('click',iniciar);document.addEventListener('keydown',iniciar);
-      iniciar(); /* tenta continuar sozinha; se o navegador barrar, comeca no primeiro toque */
-      btn.addEventListener('click',function(e){e.stopPropagation();if(audio.paused)audio.play();else audio.pause();atualizar();});
-      audio.addEventListener('play',atualizar);audio.addEventListener('pause',atualizar);
-    })();
-  </script>
+  <script src="assets/player-371/player-371.js?v=371-20261224-3125cm2" defer></script>
 
   <nav class="redes-flutuantes" aria-label="Redes sociais BikeIn'House">
     <a class="btn-instagram-flutuante" href="https://www.instagram.com/bikeinhousee/" target="_blank" rel="noopener" aria-label="Instagram @bikeinhousee" title="Instagram @bikeinhousee"><svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="#ffffff" stroke="none"/></svg></a>
