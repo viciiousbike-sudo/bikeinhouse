@@ -152,7 +152,7 @@
       <span class="peca" style="right:3px;top:89vh"><img src="assets/pecas-reais/chave-fenda.png" alt=""></span>
     </div>
         <h3 id="titulo"></h3>
-    <p id="instrucao"><b>Etapa 1 de 4 — Seu e-mail.</b> Digite seu e-mail e toque em “Enviar código”. <b>Próximo passo:</b> você receberá um código de 6 dígitos nesse e-mail para confirmar o cadastro.</p>
+    <p id="instrucao"><b>Etapa 1 de 3 — Seu e-mail.</b> Digite seu e-mail e toque em “Enviar código”. <b>Próximo passo:</b> você receberá um código de 6 dígitos nesse e-mail para confirmar o cadastro.</p>
     <input type="email" id="email" placeholder="e-mail" autocomplete="email">
     <input type="text" id="codigo" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="Código de 6 dígitos enviado ao seu e-mail" style="display:none">
     <button class="comprar" id="btnVerificar" onclick="verificar()">Enviar código</button>
@@ -167,28 +167,7 @@
     <div id="opcoes" style="display:none">
       <button class="comprar opcao" id="botao-pagar" onclick="pagar()">Ir para o pagamento — R$ 29,99</button>
     </div>
-      <p style="margin-top:16px">Compartilhe o aplicativo <b>1 vez no seu feed do Facebook ou 1 vez no feed do Instagram</b> e ganhe um cupom que libera os <b>4 módulos sem pagamento</b>. Um cupom por e-mail.</p>
-      <p><b>Regra do Instagram:</b> tem que mandar <b>no feed</b> (publicação no perfil), não no story. Ao tocar no botão do Instagram, escolha o Instagram na tela do celular e publique no feed.</p>
-      <img src="assets/compartilhar/arte-cliente-compartilha.png" alt="BikeIn'House — oficina domiciliar somente em Porto Alegre, loja e cursos para todo o Brasil" style="width:100%;border-radius:10px;border:1px solid #66ff33;margin-bottom:12px">
-      <p>Este é o material que vai ser compartilhado, com este texto pronto:</p>
-
-São + de 15 anos de oficina, agora em um aplicativo completo.
-
-🚲 Oficina domiciliar somente em Porto Alegre: conforto, sem deslocamento.
-
-🛒 Loja de Patrocinadores para todo o Brasil, com materiais para atletas.
-
-🎓 Cursos Profissionais para todo o Brasil, com formação técnica para quem quer aprender de verdade.
-
-
-A Escola BikeIn'House também está chegando.
-
-Entrem pelo site e conheçam tudo:
-https://www.bikeinhousee.com.br/
-
-BikeIn'House — a oficina que vai até você em Porto Alegre e o conhecimento que vai com você para todo o Brasil.</p>
-    </div>
-    <p class="aviso" id="aviso"></p>
+      <p class="aviso" id="aviso"></p>
     <button class="fechar" onclick="fechar()">Fechar</button>
   </div>
 </div>
@@ -204,12 +183,8 @@ var codigoResgateReveladoEnviado = false;
 var SERVIDOR = 'https://bikeinhouse-curso.bikeinhouse.workers.dev';
 var LINK_APLICATIVO = 'https://www.bikeinhousee.com.br/';
 var LINK_CURSOS = 'https://www.bikeinhousee.com.br/cursos.html';
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(TEXTO_COMPARTILHAR).catch(function() {});
-  }
-}
-function abrir(id, nome) {
-  modulo = id; var bp=document.getElementById('botao-pagar'); if(bp) bp.textContent='Ir para o pagamento — '+(id==='modelo-9'?'R$ 1,00':'R$ 29,99');
+  function abrir(id, nome) {
+  modulo = id; var bp=document.getElementById('botao-pagar'); if(bp) bp.textContent='Ir para o pagamento — R$ 29,99';
   codigoEnviado = false;
   cliquesFacebook = 0;
   cliquesInstagram = 0;
@@ -256,7 +231,7 @@ async function verificar() {
       document.getElementById('codigo').style.display = 'block';
       document.getElementById('codigo').focus();
       document.getElementById('btnVerificar').textContent = 'Confirmar código';
-      aviso.textContent = 'Etapa 2 de 4 — Confirme seu e-mail. Enviamos um código de 6 dígitos para ele. Próximo passo: digite o código na caixa acima e toque em “Confirmar código”.';
+      aviso.textContent = 'Etapa 2 de 3 — Confirme seu e-mail. Enviamos um código de 6 dígitos para ele. Próximo passo: digite o código na caixa acima e toque em “Confirmar código”.';
       return;
     }
     if (!/^\d{6}$/.test(d0.codigo)) { aviso.textContent = 'Informe o código de 6 dígitos.'; return; }
@@ -282,14 +257,6 @@ function mostrarDownloads(destino, d) {
     html += '<p><a href="' + x.download + '">Baixar: ' + x.titulo + '</a></p>';
   });
   document.getElementById(destino).innerHTML = html;
-}
-async function copiarCupomRevelado() {
-  var campo = document.getElementById('cupomRevelado');
-  campo.select();
-  try { await navigator.clipboard.writeText(campo.value); } catch (e) { document.execCommand('copy'); }
-  var aviso = document.getElementById('aviso');
-  aviso.style.display = 'block';
-  aviso.textContent = 'Cupom copiado. Próximo passo: confira seu e-mail e o cupom logo abaixo e toque em “Resgatar curso agora”.';
 }
 async function entrarCupomNormal() {
   var aviso = document.getElementById('aviso');
@@ -318,100 +285,6 @@ async function entrarCupomNormal() {
     document.getElementById('btnCupomNormal').disabled = true;
   } catch (e) { aviso.textContent = (e.message || 'Ocorreu um erro. Tente novamente.') + ' Confira o e-mail e o cupom e tente outra vez.'; }
 }
-async function resgatarCupomRevelado() {
-  var aviso = document.getElementById('aviso');
-  var email = document.getElementById('emailResgateRevelado').value.trim();
-  var cupom = document.getElementById('cupomResgateRevelado').value.trim();
-  var codigoAtual = dados().codigo;
-  var codigoNovo = document.getElementById('codigoResgateRevelado').value.trim();
-  aviso.style.display = 'block';
-  if (!email.includes('@')) { aviso.textContent = 'Digite seu e-mail na primeira caixa. Próximo passo: confira o cupom logo abaixo.'; return; }
-  if (!cupom) { aviso.textContent = 'Copie seu cupom na caixa “Copie seu cupom aqui”. Próximo passo: toque em “Resgatar curso agora”.'; return; }
-  try {
-    var codigo = codigoAtual;
-    var codigoModulo = modulo;
-    if (email.toLowerCase() !== dados().email.toLowerCase() || codigoResgateReveladoEnviado) {
-      if (!codigoResgateReveladoEnviado) {
-        aviso.textContent = 'Enviando um código de confirmação para este e-mail...';
-        await chamar('/api/ticket/codigo', { email: email });
-        codigoResgateReveladoEnviado = true;
-        document.getElementById('codigoResgateRevelado').style.display = 'block';
-        document.getElementById('codigoResgateRevelado').focus();
-        aviso.textContent = 'Código enviado. Próximo passo: digite o código de 6 dígitos que chegou ao seu e-mail e toque novamente em “Resgatar curso agora”.';
-        return;
-      }
-      codigo = codigoNovo;
-      codigoModulo = '';
-      if (!/^\d{6}$/.test(codigo)) { aviso.textContent = 'Digite o código de 6 dígitos que chegou ao seu e-mail. Próximo passo: toque em “Resgatar curso agora”.'; return; }
-    }
-    aviso.textContent = 'Resgatando seu cupom e liberando os 4 módulos...';
-    var d = await chamar('/api/ticket/resgatar', { email: email, codigo: codigo, ticket: cupom, codigoModulo: codigoModulo });
-    aviso.textContent = d.mensagem || 'Curso liberado.';
-    mostrarDownloads('resultadoResgateRevelado', d);
-    document.getElementById('btnResgateRevelado').disabled = true;
-  } catch (e) { aviso.textContent = (e.message || 'Ocorreu um erro. Tente novamente.') + ' Confira o e-mail e o cupom logo abaixo e tente outra vez.'; }
-}
-function compartilharFacebook() {
-  window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(LINK_CURSOS) + '&quote=' + encodeURIComponent(TEXTO_COMPARTILHAR), '_blank');
-  if (cliquesFacebook < 1) cliquesFacebook++;
-    ? '✓ Facebook — 1 de 1 compartilhamento no feed'
-    : 'Compartilhar no meu feed do Facebook — ' + cliquesFacebook + ' de 1';
-}
-// Instagram sem baixar nada: a arte autorizada do feed (1080x1350) é compartilhada pelo
-// próprio celular. Precisa estar carregada ANTES do toque, senão o
-// navegador bloqueia a abertura da tela de compartilhamento.
-async function prepararImagemInstagram() {
-  if (arquivoInstagram) return;
-  try {
-    var resposta = await fetch('assets/compartilhar/arte-cliente-compartilha.png');
-    if (!resposta.ok) throw new Error('imagem não carregou');
-    var blob = await resposta.blob();
-    arquivoInstagram = new File([blob], 'bikeinhouse-feed.png', { type: 'image/png' });
-    if (navigator.share && navigator.canShare && navigator.canShare({ files: [arquivoInstagram] })) {
-      btn.disabled = false;
-      btn.textContent = cliquesInstagram >= 1 ? '✓ Instagram — 1 de 1 compartilhamento no feed' : 'Compartilhar no feed do Instagram — 0 de 1';
-    } else {
-      btn.textContent = 'Instagram: só pelo celular';
-    }
-  } catch (e) {
-  }
-}
-async function compartilharInstagram() {
-  var aviso = document.getElementById('aviso');
-  if (!arquivoInstagram) { prepararImagemInstagram(); return; }
-  try {
-    await navigator.share({ files: [arquivoInstagram], title: "BikeIn'House", text: TEXTO_COMPARTILHAR });
-    if (cliquesInstagram < 1) cliquesInstagram++;
-  } catch (e) {
-    if (!e || e.name !== 'AbortError') {
-      aviso.style.display = 'block';
-      aviso.textContent = 'Não abriu o compartilhamento neste aparelho. Use o Facebook ou tente pelo celular.';
-    }
-  }
-}
-async function liberarCupom() {
-  var aviso = document.getElementById('aviso');
-  var d0 = dados();
-  aviso.style.display = 'block';
-  aviso.textContent = 'Revelando seu cupom e enviando uma cópia para o seu e-mail...';
-  try {
-    var d = await chamar('/api/compartilhar/liberar', { email: d0.email, codigo: d0.codigo,
-      modulo: modulo, facebook: cliquesFacebook, instagram: cliquesInstagram });
-    aviso.textContent = 'Etapa 4 de 4 — Cupom revelado. Ele também foi enviado para o seu e-mail. Próximo passo: copie o cupom, confira os dados logo abaixo e toque em “Resgatar curso agora”.';
-    codigoResgateReveladoEnviado = false;
-      '<div class="cupom"><p><b>Seu cupom foi revelado.</b></p>' +
-      '<p>Ele também foi enviado para o seu e-mail. Copie o cupom abaixo:</p>' +
-      '<input class="cupom-copiavel" id="cupomRevelado" readonly value="' + d.cupom + '" aria-label="Seu cupom">' +
-      '<button class="comprar" type="button" onclick="copiarCupomRevelado()">Copiar cupom</button></div>' +
-      '<div class="login-cupom"><p><b>Agora entre para resgatar seu curso.</b></p>' +
-      '<input type="email" id="emailResgateRevelado" placeholder="e-mail" autocomplete="email" value="' + (d.email || d0.email) + '">' +
-      '<input type="text" id="cupomResgateRevelado" placeholder="Copie seu cupom aqui" autocomplete="off" style="text-transform:uppercase" value="' + d.cupom + '">' +
-      '<input type="text" id="codigoResgateRevelado" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="Código de 6 dígitos enviado ao seu e-mail" style="display:none">' +
-      '<button class="resgatar-agora" id="btnResgateRevelado" type="button" onclick="resgatarCupomRevelado()">Resgatar curso agora</button>' +
-      '<div id="resultadoResgateRevelado"></div></div>';
-  } catch (e) { aviso.textContent = e.message || 'Ocorreu um erro. Tente novamente.'; }
-}
-
 // Peças soltas: podem ser movidas para o meio da tela inteira. Durante o
 // arrasto passam atrás das letras; ao largar, nunca ficam por cima de
 // letras, caixas digitáveis nem botões — encaixam no espaço livre mais perto.
