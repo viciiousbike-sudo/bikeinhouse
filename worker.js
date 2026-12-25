@@ -293,7 +293,7 @@ export default {
         const { email } = await corpo(req);
         if (!emailOk(email)) return R({ erro: "E-mail inválido." }, 422);
         const envio = await enviarCodigoVerificacao(env, email, "curso-todo",
-          "É para este e-mail que os 4 PDFs do curso serão enviados ao resgatar o ticket de isenção.");
+          "É para este e-mail que o PDF do módulo indicado no seu cupom será enviado ao resgatar o ticket.");
         if (envio.erro) return R({ erro: envio.erro }, envio.status);
         return R({ ok: true });
       }
