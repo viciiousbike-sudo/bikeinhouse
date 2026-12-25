@@ -325,7 +325,7 @@ export default {
           return R({ erro: "Código de isenção inválido ou já usado." }, 422);
         await env.DB.prepare("UPDATE codigos SET usado_em=? WHERE id=?").bind(agora(), linha.id).run();
         const downloads = [];
-        for (const modulo of MODULOS_CURSO) {
+        for (const modulo of (registro.modulo === "parte-1" ? ["parte-1"] : MODULOS_CURSO)) {
           const pedido = { id: crypto.randomUUID(), email: email.toLowerCase(), modulo,
             valor_centavos: 0, download_token: token() };
           await env.DB.prepare(
@@ -340,7 +340,7 @@ export default {
               .bind(String(e).slice(0, 300), pedido.id).run();
           }
         }
-        return R({ ok: true, mensagem: "Ticket resgatado! Os 4 PDFs foram enviados para o seu e-mail (um e-mail por módulo) e os links de download estão liberados abaixo.",
+        return R({ ok: true, mensagem: "Cupom resgatado! O Módulo 1 gratuito foi enviado para o seu e-mail (um e-mail por módulo) e os links de download estão liberados abaixo.",
           downloads });
       }
 
@@ -349,7 +349,7 @@ export default {
       // (cliques confirmados na página; a rede social não confirma
       // para nós a conclusão do compartilhamento) e recebe um cupom de
       // isenção gerado na hora, de uso único, um por e-mail verificado.
-      if (url.pathname === "/api/compartilhar/codigo" && req.method === "POST") {
+      if (url.pathname === "/api/barganha-status" && req.method === "POST") { const { email, codigo, modulo } = await corpo(req); if (!emailOk(email) || !/^\d{6}$/.test(codigo || "")) return R({ erro: "Dados inválidos." }, 422); const linha = await conferirCodigoVerificacao(env, email, MODULOS[modulo] ? modulo : "compartilhar", codigo); if (!linha) return R({ erro: "Código de verificação incorreto ou expirado." }, 422); const total = await env.DB.prepare("SELECT COUNT(*) AS total FROM compartilhamentos").first(); const jaTem = await env.DB.prepare("SELECT email FROM compartilhamentos WHERE email = ?").bind(email.toLowerCase()).first(); const usados = total ? total.total : 0; return R({ ok: true, restantes: Math.max(0, 50 - usados), esgotado: usados >= 50, jaTem: !!jaTem }); } if (url.pathname === "/api/compartilhar/codigo" && req.method === "POST") { if (url.pathname === "/api/compartilhar/codigo" && req.method === "POST") {
         const { email } = await corpo(req);
         if (!emailOk(email)) return R({ erro: "E-mail inválido." }, 422);
         const jaTem = await env.DB.prepare("SELECT email FROM compartilhamentos WHERE email=?")
@@ -380,14 +380,14 @@ export default {
           const candidato = gerarCodigoTicket();
           const id = crypto.randomUUID();
           try {
-            await env.DB.prepare("INSERT INTO compartilhamentos(email,ticket_id,criado_em) VALUES(?,?,?)")
-              .bind(emailNorm, id, agora()).run();
+            const insercaoCompartilhamento = await env.DB.prepare("INSERT INTO compartilhamentos(email,ticket_id,criado_em) SELECT ?,?,? WHERE (SELECT COUNT(*) FROM compartilhamentos) < 50")
+              .bind(emailNorm, id, agora()).run(); if (!insercaoCompartilhamento.meta || insercaoCompartilhamento.meta.changes !== 1) return R({ erro: "Os 50 tickets da barganha já foram resgatados.", esgotado: true, restantes: 0 }, 422);
           } catch {
             return R({ erro: "Este e-mail já recebeu o cupom de isenção pelo compartilhamento. Confira sua caixa de entrada e a pasta de spam." }, 409);
           }
           try {
-            await env.DB.prepare("INSERT INTO tickets(id,codigo_hash,criado_em) VALUES(?,?,?)")
-              .bind(id, await sha256(candidato), agora()).run();
+            try { await env.DB.prepare("ALTER TABLE tickets ADD COLUMN modulo TEXT").run(); } catch {} await env.DB.prepare("INSERT INTO tickets(id,codigo_hash,criado_em,modulo) VALUES(?,?,?,?)")
+              .bind(id, await sha256(candidato), agora(), "parte-1").run();
             cupom = candidato; ticketId = id;
           } catch {
             await env.DB.prepare("DELETE FROM compartilhamentos WHERE email=? AND ticket_id=?")
@@ -404,7 +404,7 @@ export default {
           await enviarEmail(env, { para: emailNorm,
             assunto: "Seu cupom de isenção do curso BikeIn'House",
             html: `<p>Obrigado por compartilhar o aplicativo da BikeIn'House!</p>
-              <p>Seu cupom de isenção, que dá acesso aos <b>4 módulos do curso sem pagamento</b>, sem prazo de validade e de uso único, é:</p>
+              <p>Seu cupom de isenção, que dá acesso somente ao <b>Módulo 1 gratuito</b> (somente 50 tickets), sem prazo de validade e de uso único, é:</p>
               <p><b style="font-size:24px">${cupom}</b></p>
               <p style="margin:24px 0"><a href="${resgatar}" style="display:inline-block;background:#66ff33;color:#000;font-size:22px;font-weight:bold;text-decoration:none;padding:18px 28px;border-radius:12px">Resgatar curso agora</a></p>
               <p><b>Próximo passo:</b> toque no botão acima para abrir a área de login e resgate.</p>
@@ -596,8 +596,8 @@ button.feito{background:#66ff33}
 .proximo-passo{background:#111;border-left:5px solid #66ff33;padding:12px;border-radius:8px}
 .cupom-copiavel{text-align:center;font-weight:bold;color:#66ff33;letter-spacing:1px}
 a{color:#66ff33}</style></head><body>
-<h1>Compartilhe e ganhe o <span>curso completo</span></h1>
-<p>Compartilhe o aplicativo da BikeIn'House <b>1 vez no seu feed do Facebook ou 1 vez no feed do Instagram</b> e receba, na hora, um <b>cupom de isenção</b> que dá acesso aos <b>4 módulos do curso sem pagamento</b>. É um cupom por e-mail, sem prazo de validade e de uso único: só deixa de funcionar depois de resgatado uma vez.</p>
+<h1>Compartilhe para ganhar o <span>Módulo 1 gratuito</span></h1>
+<p>Compartilhe o aplicativo da BikeIn'House <b>1 vez no seu feed do Facebook ou 1 vez no feed do Instagram</b> e receba, na hora, um <b>cupom de isenção</b> que dá acesso somente ao <b>Módulo 1 gratuito</b> (somente 50 tickets). É um cupom por e-mail, sem prazo de validade e de uso único: só deixa de funcionar depois de resgatado uma vez.</p>
 
 <div class="passo">
 <p><b>Etapa 1 de 4 — Seu e-mail</b></p>
@@ -621,7 +621,7 @@ São + de 15 anos de oficina, agora em um aplicativo completo.
 
 🎓 Cursos Profissionais para todo o Brasil, com formação técnica para quem quer aprender de verdade.
 
-E tem a barganha do curso: compartilhe 1 vez no feed e ganhe o curso. Mas corre: são somente 50 tickets disponíveis! Corre ou vai perder!
+E tem a barganha do curso: compartilhe 1 vez no feed para ganhar o Módulo 1 gratuito. Mas corre: são somente 50 tickets disponíveis! Corre ou vai perder!
 
 A Escola BikeIn'House também está chegando.
 
@@ -653,7 +653,7 @@ var cliquesInstagram=0;
 var arquivoInstagram=null;
 var LINK_APLICATIVO='https://www.bikeinhousee.com.br/';
 var LINK_CURSOS='https://www.bikeinhousee.com.br/cursos.html';
-var TEXTO_COMPARTILHAR="Conheçam a BikeIn'House! 🚲🏠\n\nSão + de 15 anos de oficina, agora em um aplicativo completo.\n\n🚲 Oficina domiciliar somente em Porto Alegre: conforto, sem deslocamento.\n\n🛒 Loja de Patrocinadores para todo o Brasil, com materiais para atletas.\n\n🎓 Cursos Profissionais para todo o Brasil, com formação técnica para quem quer aprender de verdade.\n\nE tem a barganha do curso: compartilhe 1 vez no feed e ganhe o curso. Mas corre: são somente 50 tickets disponíveis! Corre ou vai perder!\n\nA Escola BikeIn'House também está chegando.\n\nEntrem pelo site e conheçam tudo:\nhttps://www.bikeinhousee.com.br/\n\nBikeIn'House — a oficina que vai até você em Porto Alegre e o conhecimento que vai com você para todo o Brasil.";
+var TEXTO_COMPARTILHAR="Conheçam a BikeIn'House! 🚲🏠\n\nSão + de 15 anos de oficina, agora em um aplicativo completo.\n\n🚲 Oficina domiciliar somente em Porto Alegre: conforto, sem deslocamento.\n\n🛒 Loja de Patrocinadores para todo o Brasil, com materiais para atletas.\n\n🎓 Cursos Profissionais para todo o Brasil, com formação técnica para quem quer aprender de verdade.\n\nE tem a barganha do curso: compartilhe 1 vez no feed para ganhar o Módulo 1 gratuito. Mas corre: são somente 50 tickets disponíveis! Corre ou vai perder!\n\nA Escola BikeIn'House também está chegando.\n\nEntrem pelo site e conheçam tudo:\nhttps://www.bikeinhousee.com.br/\n\nBikeIn'House — a oficina que vai até você em Porto Alegre e o conhecimento que vai com você para todo o Brasil.";
 function conferir(){document.getElementById('btnLiberar').disabled=!(cliquesFacebook>=1||cliquesInstagram>=1);}
 async function pedirCodigo(){msg.textContent='Enviando código…';
  const r=await fetch('/api/compartilhar/codigo',{method:'POST',headers:{'content-type':'application/json'},
