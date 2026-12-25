@@ -1,0 +1,13 @@
+{
+  "name": "bikeinhouse-curso",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-23",
+  "assets": { "directory": ".", "binding": "ASSETS" },
+  "d1_databases": [{ "binding": "DB", "database_name": "bikeinhouse-curso", "database_id": "2730df58-66fb-4ac4-98ab-f40d43d4caf6" }],
+  "kv_namespaces": [{ "binding": "PDFS", "id": "0e5158a0da4447998fe834366fc473cf" }],
+  "vars": {
+    "SITE_ORIGIN": "https://www.bikeinhousee.com.br",
+    "EMAIL_FROM": "BikeIn'House <cursos@bikeinhousee.com.br>",
+    "OWNER_EMAIL": "viciiousbike@gmail.com"
+  }
+}
