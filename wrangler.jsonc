@@ -8,5 +8,6 @@
     "SITE_ORIGIN": "https://www.bikeinhousee.com.br",
     "EMAIL_FROM": "BikeIn'House <cursos@bikeinhousee.com.br>",
     "OWNER_EMAIL": "viciiousbike@gmail.com"
-  }
+  },
+  "observability": { "enabled": true, "logs": { "enabled": true, "head_sampling_rate": 1 } }
 }
