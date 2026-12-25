@@ -1,3 +1,4 @@
+
 // BikeIn'House — servidor do curso/PDF (Cloudflare Worker)
 // Fluxo: verificar e-mail -> cobrança PicPay (Link de Pagamento API) -> webhook
 // -> PDF por e-mail (anexo via Resend) + download na tela. Desistência 7 dias (CDC 49).
