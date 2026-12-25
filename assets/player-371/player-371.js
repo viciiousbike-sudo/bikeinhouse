@@ -11,7 +11,7 @@
   window.__bikeInHousePlayer371Loaded = true;
 
   var FADE_MS = 3000;
-  var STORAGE_KEY = 'bikeinhouse-player-371-v3';
+  var STORAGE_KEY = 'bikeinhouse-player-371-v4';
   var scriptUrl = document.currentScript && document.currentScript.src
     ? document.currentScript.src
     : window.location.href;
@@ -72,8 +72,8 @@
       if (queueIsValid(queue, firstStyleToAvoid)) return queue;
     }
     // Reserva determinística: estilos alternados, inclusive na volta ao início.
-    return firstIndex === 3
-      ? [3, 0, 2, 4, 5, 6, 7, 1]
+    return firstIndex === 7
+      ? [7, 0, 2, 3, 4, 5, 6, 1]
       : [2, 3, 4, 5, 6, 7, 0, 1];
   }
 
@@ -93,7 +93,7 @@
   }
 
   var saved = readState();
-  var queue = saved ? saved.queue.slice() : buildQueue(3, null);
+  var queue = saved ? saved.queue.slice() : buildQueue(7, null);
   var position = saved ? saved.position : 0;
   var intent = saved ? saved.intent : 'playing';
   var restoreTime = saved ? saved.time : 0;
