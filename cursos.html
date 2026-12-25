@@ -170,7 +170,7 @@
     </div>
     <div id="opcoes" style="display:none">
       <p style="margin-top:16px"><b>Etapa 3 de 4 — Escolha como quer liberar o curso.</b></p><p class="proximo-passo"><b>Próximo passo:</b> toque em pagamento para pagar, ou toque em barganha para compartilhar 1 vez no feed e revelar seu cupom sem pagar.</p>
-      <button class="comprar opcao" onclick="pagar()">Ir para o pagamento — R$ 29,99</button>
+      <button class="comprar opcao" id="botao-pagar" onclick="pagar()">Ir para o pagamento — R$ 29,99</button>
       <button class="comprar opcao barganha" onclick="mostrarBarganha()">Barganhar: compartilhar e ganhar o curso</button>
     </div>
     <div id="painelBarganha" style="display:none">
@@ -228,11 +228,11 @@ function copiarTextoCompartilhar() {
   }
 }
 function abrir(id, nome) {
-  modulo = id;
+  modulo = id; var bp=document.getElementById('botao-pagar'); if(bp) bp.textContent='Ir para o pagamento — '+(id==='modelo-9'?'R$ 1,00':'R$ 29,99');
   codigoEnviado = false;
   cliquesFacebook = 0;
   cliquesInstagram = 0;
-  document.getElementById('titulo').textContent = nome + ' — R$ 29,99';
+  document.getElementById('titulo').textContent = nome + (id === 'modelo-9' ? ' — R$ 1,00' : ' — R$ 29,99');
   document.getElementById('codigo').value = '';
   document.getElementById('codigo').style.display = 'none';
   document.getElementById('email').style.display = 'block';
