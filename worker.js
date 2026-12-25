@@ -609,7 +609,7 @@ a{color:#66ff33}</style></head><body>
 
 <div class="passo">
 <p><b>Etapa 2 de 4 — Compartilhe no Facebook ou no Instagram</b></p><p class="proximo-passo">Compartilhe 1 vez no feed de uma das duas redes. <b>Próximo passo:</b> volte para esta tela e toque em “Revelar meu cupom”.</p>
-<img src="https://www.bikeinhousee.com.br/assets/compartilhar/arte-cliente-compartilha.png" alt="BikeIn'House — oficina domiciliar somente em Porto Alegre, loja e cursos para todo o Brasil" style="width:100%;border-radius:12px;border:1px solid #66ff33">
+<img src="https://www.bikeinhousee.com.br/assets/compartilhar/arte-redes-sociais-bikeinhouse.png" alt="BikeIn'House — oficina domiciliar somente em Porto Alegre, loja e cursos para todo o Brasil" style="width:100%;border-radius:12px;border:1px solid #66ff33">
 <p>Este é o material que vai ser compartilhado, com este texto pronto:</p>
 <p style="background:#000;border:1px solid #444;border-radius:10px;padding:12px;white-space:pre-line">Conheçam a BikeIn'House! 🚲🏠
 
@@ -671,7 +671,7 @@ function compartilharFacebook(){
 async function prepararImagemInstagram(){
  if(arquivoInstagram)return;
  try{
-  var resposta=await fetch('https://www.bikeinhousee.com.br/assets/compartilhar/arte-cliente-compartilha.png');
+  var resposta=await fetch('https://www.bikeinhousee.com.br/assets/compartilhar/arte-redes-sociais-bikeinhouse.png');
   var blob=await resposta.blob();
   arquivoInstagram=new File([blob],'bikeinhouse-feed.png',{type:'image/png'});
   if(navigator.share&&navigator.canShare&&navigator.canShare({files:[arquivoInstagram]})){
