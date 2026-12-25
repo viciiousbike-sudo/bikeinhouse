@@ -17,3 +17,4 @@ database_id = "2730df58-66fb-4ac4-98ab-f40d43d4caf6"
 [[kv_namespaces]]
 binding = "PDFS"
 id = "0e5158a0da4447998fe834366fc473cf"
+# deploy cupom sem validade uso unico
