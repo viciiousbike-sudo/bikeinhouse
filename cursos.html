@@ -40,6 +40,10 @@
   .caixa .comprar:disabled { background: #444; color: #bbb; }
   .cupom { border: 2px dashed #66ff33; border-radius: 12px; padding: 16px; text-align: center; margin-top: 14px; }
   .cupom b { font-size: 26px; color: #66ff33; word-break: break-all; }
+  .resgatar-agora { display: block; width: 100%; background: #66ff33; color: #000; font-size: 26px; font-weight: bold; text-align: center; text-decoration: none; padding: 22px; border: none; border-radius: 14px; margin-top: 16px; cursor: pointer; }
+  .login-cupom { border: 1px solid #66ff33; border-radius: 14px; padding: 16px; margin-top: 18px; background: #0a0a0a; }
+  .proximo-passo { background: #111; border-left: 5px solid #66ff33; padding: 12px; border-radius: 8px; }
+  .cupom-copiavel { text-align: center; font-size: 24px !important; font-weight: bold; color: #66ff33 !important; letter-spacing: 1px; }
   .caixa a { color: #66ff33; }
   .caixa h3 { margin-bottom: 8px; }
   .caixa p { color: #ccc; font-size: 14px; margin-bottom: 14px; }
@@ -63,7 +67,7 @@
   #btn-musica.visivel{display:flex} #btn-musica:active{transform:scale(.94)}
 
     /* Botões flutuantes fixos das redes sociais (Facebook e Instagram) */
-    .redes-flutuantes{position:fixed;left:calc(14px + env(safe-area-inset-left));bottom:calc(106px + env(safe-area-inset-bottom));z-index:9;display:flex;flex-direction:column;gap:10px}
+    .redes-flutuantes{position:fixed;left:calc(14px + env(safe-area-inset-left));bottom:calc(14px + env(safe-area-inset-bottom));z-index:9;display:flex;flex-direction:column;gap:10px}
     .redes-flutuantes a{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.6),0 0 12px rgba(74,222,128,.25);border:2px solid rgba(255,255,255,.85);-webkit-tap-highlight-color:transparent;transition:transform .15s ease}
     .redes-flutuantes a:active{transform:scale(.94)}
     .redes-flutuantes .btn-instagram-flutuante{background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)}
@@ -151,16 +155,26 @@
       <span class="peca" style="right:3px;top:89vh"><img src="assets/pecas-reais/chave-fenda.png" alt=""></span>
     </div>
         <h3 id="titulo"></h3>
-    <p id="instrucao">Crie seu cadastro: digite seu e-mail. Enviaremos um código para ele — é para esse e-mail que o PDF vai.</p>
-    <input type="email" id="email" placeholder="seu@email.com" autocomplete="email">
+    <p id="instrucao"><b>Etapa 1 de 4 — Seu e-mail.</b> Digite seu e-mail e toque em “Enviar código”. <b>Próximo passo:</b> você receberá um código de 6 dígitos nesse e-mail para confirmar o cadastro.</p>
+    <input type="email" id="email" placeholder="e-mail" autocomplete="email">
     <input type="text" id="codigo" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="Código de 6 dígitos enviado ao seu e-mail" style="display:none">
     <button class="comprar" id="btnVerificar" onclick="verificar()">Enviar código</button>
+    <div class="login-cupom" id="loginCupomNormal">
+      <p><b>Já tem um cupom? Entre por aqui.</b></p>
+      <p class="proximo-passo"><b>Próximo passo:</b> digite seu e-mail, copie seu cupom na caixa abaixo e toque em “Entrar com cupom”. Depois, enviaremos um código de 6 dígitos para confirmar que o e-mail é seu.</p>
+      <input type="email" id="emailCupomNormal" placeholder="e-mail" autocomplete="email">
+      <input type="text" id="cupomNormal" placeholder="Copie seu cupom aqui" autocomplete="off" style="text-transform:uppercase">
+      <input type="text" id="codigoCupomNormal" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="Código de 6 dígitos enviado ao seu e-mail" style="display:none">
+      <button class="comprar" id="btnCupomNormal" onclick="entrarCupomNormal()">Entrar com cupom</button>
+      <div id="resultadoCupomNormal"></div>
+    </div>
     <div id="opcoes" style="display:none">
-      <p style="margin-top:16px"><b>Cadastro confirmado. Escolha uma opção:</b></p>
+      <p style="margin-top:16px"><b>Etapa 3 de 4 — Escolha como quer liberar o curso.</b></p><p class="proximo-passo"><b>Próximo passo:</b> toque em pagamento para pagar, ou toque em barganha para compartilhar 1 vez no feed e revelar seu cupom sem pagar.</p>
       <button class="comprar opcao" onclick="pagar()">Ir para o pagamento — R$ 29,99</button>
       <button class="comprar opcao barganha" onclick="mostrarBarganha()">Barganhar: compartilhar e ganhar o curso</button>
     </div>
     <div id="painelBarganha" style="display:none">
+      <p class="proximo-passo"><b>Etapa 3 de 4 — Compartilhe para revelar o cupom.</b> Compartilhe 1 vez no feed do Facebook ou do Instagram. <b>Próximo passo:</b> depois de compartilhar, volte para esta tela e toque em “Revelar meu cupom”.</p>
       <p style="margin-top:16px">Compartilhe o aplicativo <b>1 vez no seu feed do Facebook ou 1 vez no feed do Instagram</b> e ganhe um cupom que libera os <b>4 módulos sem pagamento</b>. Um cupom por e-mail.</p>
       <p><b>Regra do Instagram:</b> tem que mandar <b>no feed</b> (publicação no perfil), não no story. Ao tocar no botão do Instagram, escolha o Instagram na tela do celular e publique no feed.</p>
       <img src="assets/compartilhar/arte-cliente-compartilha.png" alt="BikeIn'House — oficina domiciliar somente em Porto Alegre, loja e cursos para todo o Brasil" style="width:100%;border-radius:10px;border:1px solid #66ff33;margin-bottom:12px">
@@ -187,7 +201,8 @@ BikeIn'House — a oficina que vai até você em Porto Alegre e o conhecimento q
       <p id="contadorFacebook">Facebook: 0 de 1 compartilhamento</p>
       <button class="comprar opcao barganha" id="btnInstagram" onclick="compartilharInstagram()" disabled>Preparando a imagem do feed do Instagram...</button>
       <p id="contadorInstagram">Instagram (feed): 0 de 1 compartilhamento</p>
-      <button class="comprar opcao" id="btnLiberar" onclick="liberarCupom()" disabled>Liberar meu cupom</button>
+      <p class="proximo-passo"><b>Próximo passo:</b> depois de compartilhar, toque no botão abaixo para revelar seu cupom. Ele aparecerá nesta tela para copiar e também será enviado para o seu e-mail.</p>
+      <button class="comprar opcao" id="btnLiberar" onclick="liberarCupom()" disabled>Revelar meu cupom</button>
       <div id="resultadoCupom"></div>
     </div>
     <p class="aviso" id="aviso"></p>
@@ -201,6 +216,8 @@ var codigoEnviado = false;
 var cliquesFacebook = 0;
 var cliquesInstagram = 0;
 var arquivoInstagram = null;
+var codigoCupomNormalEnviado = false;
+var codigoResgateReveladoEnviado = false;
 var SERVIDOR = 'https://bikeinhouse-curso.bikeinhouse.workers.dev';
 var LINK_APLICATIVO = 'https://www.bikeinhousee.com.br/';
 var LINK_CURSOS = 'https://www.bikeinhousee.com.br/cursos.html';
@@ -224,6 +241,13 @@ function abrir(id, nome) {
   document.getElementById('opcoes').style.display = 'none';
   document.getElementById('painelBarganha').style.display = 'none';
   document.getElementById('resultadoCupom').innerHTML = '';
+  document.getElementById('emailCupomNormal').value = '';
+  document.getElementById('cupomNormal').value = '';
+  document.getElementById('codigoCupomNormal').value = '';
+  document.getElementById('codigoCupomNormal').style.display = 'none';
+  document.getElementById('btnCupomNormal').textContent = 'Entrar com cupom';
+  document.getElementById('resultadoCupomNormal').innerHTML = '';
+  codigoCupomNormalEnviado = false;
   document.getElementById('contadorFacebook').textContent = 'Facebook: 0 de 1 compartilhamento';
   document.getElementById('btnFacebook').textContent = 'Compartilhar no meu feed do Facebook — 0 de 1';
   document.getElementById('contadorInstagram').textContent = 'Instagram (feed): 0 de 1 compartilhamento';
@@ -259,7 +283,7 @@ async function verificar() {
       document.getElementById('codigo').style.display = 'block';
       document.getElementById('codigo').focus();
       document.getElementById('btnVerificar').textContent = 'Confirmar código';
-      aviso.textContent = 'Enviamos um código de 6 dígitos para o seu e-mail. Digite o código aqui.';
+      aviso.textContent = 'Etapa 2 de 4 — Confirme seu e-mail. Enviamos um código de 6 dígitos para ele. Próximo passo: digite o código na caixa acima e toque em “Confirmar código”.';
       return;
     }
     if (!/^\d{6}$/.test(d0.codigo)) { aviso.textContent = 'Informe o código de 6 dígitos.'; return; }
@@ -267,7 +291,7 @@ async function verificar() {
     await chamar('/api/verificar-codigo', { email: d0.email, modulo: modulo, codigo: d0.codigo });
     document.getElementById('btnVerificar').style.display = 'none';
     document.getElementById('opcoes').style.display = 'block';
-    aviso.textContent = 'Código confirmado.';
+    aviso.textContent = 'E-mail confirmado. Próximo passo: escolha pagamento ou barganha logo abaixo.';
   } catch (e) { aviso.textContent = e.message || 'Ocorreu um erro. Tente novamente.'; }
 }
 async function pagar() {
@@ -282,12 +306,96 @@ async function pagar() {
   } catch (e) { aviso.textContent = e.message || 'Ocorreu um erro. Tente novamente.'; }
 }
 function mostrarBarganha() {
+  var aviso = document.getElementById('aviso');
+  aviso.style.display = 'block';
+  aviso.textContent = 'Etapa 3 de 4 — Compartilhe 1 vez no feed do Facebook ou do Instagram. Próximo passo: volte para esta tela e toque em “Revelar meu cupom”.';
   prepararImagemInstagram();
   document.getElementById('painelBarganha').style.display = 'block';
   document.getElementById('painelBarganha').scrollIntoView({ behavior: 'smooth' });
 }
 function conferirBarganha() {
-  document.getElementById('btnLiberar').disabled = !(cliquesFacebook >= 1 || cliquesInstagram >= 1);
+  var pronto = cliquesFacebook >= 1 || cliquesInstagram >= 1;
+  document.getElementById('btnLiberar').disabled = !pronto;
+  if (pronto) {
+    var aviso = document.getElementById('aviso');
+    aviso.style.display = 'block';
+    aviso.textContent = 'Compartilhamento registrado. Próximo passo: toque em “Revelar meu cupom”. O cupom aparecerá nesta tela para copiar e também chegará ao seu e-mail.';
+  }
+}
+function mostrarDownloads(destino, d) {
+  var html = '<p class="proximo-passo"><b>Pronto! Curso liberado.</b> Próximo passo: toque em cada módulo abaixo para baixar. Os 4 PDFs também foram enviados para o seu e-mail, um e-mail por módulo.</p>';
+  (d.downloads || []).forEach(function(x) {
+    html += '<p><a href="' + x.download + '">Baixar: ' + x.titulo + '</a></p>';
+  });
+  document.getElementById(destino).innerHTML = html;
+}
+async function copiarCupomRevelado() {
+  var campo = document.getElementById('cupomRevelado');
+  campo.select();
+  try { await navigator.clipboard.writeText(campo.value); } catch (e) { document.execCommand('copy'); }
+  var aviso = document.getElementById('aviso');
+  aviso.style.display = 'block';
+  aviso.textContent = 'Cupom copiado. Próximo passo: confira seu e-mail e o cupom logo abaixo e toque em “Resgatar curso agora”.';
+}
+async function entrarCupomNormal() {
+  var aviso = document.getElementById('aviso');
+  var email = document.getElementById('emailCupomNormal').value.trim();
+  var cupom = document.getElementById('cupomNormal').value.trim();
+  var codigo = document.getElementById('codigoCupomNormal').value.trim();
+  aviso.style.display = 'block';
+  if (!email.includes('@')) { aviso.textContent = 'Digite seu e-mail na primeira caixa. Próximo passo: depois copie seu cupom na caixa abaixo.'; return; }
+  if (!cupom) { aviso.textContent = 'Copie seu cupom na caixa “Copie seu cupom aqui”. Próximo passo: toque em “Entrar com cupom”.'; return; }
+  try {
+    if (!codigoCupomNormalEnviado) {
+      aviso.textContent = 'Enviando o código de confirmação para o seu e-mail...';
+      await chamar('/api/ticket/codigo', { email: email });
+      codigoCupomNormalEnviado = true;
+      document.getElementById('codigoCupomNormal').style.display = 'block';
+      document.getElementById('codigoCupomNormal').focus();
+      document.getElementById('btnCupomNormal').textContent = 'Confirmar código e resgatar curso';
+      aviso.textContent = 'Código enviado. Próximo passo: abra seu e-mail, digite o código de 6 dígitos na caixa que apareceu e toque em “Confirmar código e resgatar curso”.';
+      return;
+    }
+    if (!/^\d{6}$/.test(codigo)) { aviso.textContent = 'Digite o código de 6 dígitos que chegou ao seu e-mail. Próximo passo: toque em “Confirmar código e resgatar curso”.'; return; }
+    aviso.textContent = 'Confirmando e liberando os 4 módulos...';
+    var d = await chamar('/api/ticket/resgatar', { email: email, codigo: codigo, ticket: cupom });
+    aviso.textContent = d.mensagem || 'Curso liberado.';
+    mostrarDownloads('resultadoCupomNormal', d);
+    document.getElementById('btnCupomNormal').disabled = true;
+  } catch (e) { aviso.textContent = (e.message || 'Ocorreu um erro. Tente novamente.') + ' Confira o e-mail e o cupom e tente outra vez.'; }
+}
+async function resgatarCupomRevelado() {
+  var aviso = document.getElementById('aviso');
+  var email = document.getElementById('emailResgateRevelado').value.trim();
+  var cupom = document.getElementById('cupomResgateRevelado').value.trim();
+  var codigoAtual = dados().codigo;
+  var codigoNovo = document.getElementById('codigoResgateRevelado').value.trim();
+  aviso.style.display = 'block';
+  if (!email.includes('@')) { aviso.textContent = 'Digite seu e-mail na primeira caixa. Próximo passo: confira o cupom logo abaixo.'; return; }
+  if (!cupom) { aviso.textContent = 'Copie seu cupom na caixa “Copie seu cupom aqui”. Próximo passo: toque em “Resgatar curso agora”.'; return; }
+  try {
+    var codigo = codigoAtual;
+    var codigoModulo = modulo;
+    if (email.toLowerCase() !== dados().email.toLowerCase() || codigoResgateReveladoEnviado) {
+      if (!codigoResgateReveladoEnviado) {
+        aviso.textContent = 'Enviando um código de confirmação para este e-mail...';
+        await chamar('/api/ticket/codigo', { email: email });
+        codigoResgateReveladoEnviado = true;
+        document.getElementById('codigoResgateRevelado').style.display = 'block';
+        document.getElementById('codigoResgateRevelado').focus();
+        aviso.textContent = 'Código enviado. Próximo passo: digite o código de 6 dígitos que chegou ao seu e-mail e toque novamente em “Resgatar curso agora”.';
+        return;
+      }
+      codigo = codigoNovo;
+      codigoModulo = '';
+      if (!/^\d{6}$/.test(codigo)) { aviso.textContent = 'Digite o código de 6 dígitos que chegou ao seu e-mail. Próximo passo: toque em “Resgatar curso agora”.'; return; }
+    }
+    aviso.textContent = 'Resgatando seu cupom e liberando os 4 módulos...';
+    var d = await chamar('/api/ticket/resgatar', { email: email, codigo: codigo, ticket: cupom, codigoModulo: codigoModulo });
+    aviso.textContent = d.mensagem || 'Curso liberado.';
+    mostrarDownloads('resultadoResgateRevelado', d);
+    document.getElementById('btnResgateRevelado').disabled = true;
+  } catch (e) { aviso.textContent = (e.message || 'Ocorreu um erro. Tente novamente.') + ' Confira o e-mail e o cupom logo abaixo e tente outra vez.'; }
 }
 function compartilharFacebook() {
   copiarTextoCompartilhar();
@@ -340,15 +448,26 @@ async function liberarCupom() {
   var aviso = document.getElementById('aviso');
   var d0 = dados();
   aviso.style.display = 'block';
-  aviso.textContent = 'Liberando seu cupom...';
+  aviso.textContent = 'Revelando seu cupom e enviando uma cópia para o seu e-mail...';
   try {
     var d = await chamar('/api/compartilhar/liberar', { email: d0.email, codigo: d0.codigo,
       modulo: modulo, facebook: cliquesFacebook, instagram: cliquesInstagram });
-    aviso.textContent = d.mensagem || 'Cupom liberado.';
+    aviso.textContent = 'Etapa 4 de 4 — Cupom revelado. Ele também foi enviado para o seu e-mail. Próximo passo: copie o cupom, confira os dados logo abaixo e toque em “Resgatar curso agora”.';
+    codigoResgateReveladoEnviado = false;
     document.getElementById('resultadoCupom').innerHTML =
-      '<div class="cupom">Seu cupom:<br><b>' + d.cupom + '</b></div>' +
-      '<p>Resgate os 4 módulos aqui, com o mesmo e-mail: <a href="' + d.resgatar + '">' + d.resgatar + '</a></p>';
+      '<div class="cupom"><p><b>Seu cupom foi revelado.</b></p>' +
+      '<p>Ele também foi enviado para o seu e-mail. Copie o cupom abaixo:</p>' +
+      '<input class="cupom-copiavel" id="cupomRevelado" readonly value="' + d.cupom + '" aria-label="Seu cupom">' +
+      '<button class="comprar" type="button" onclick="copiarCupomRevelado()">Copiar cupom</button></div>' +
+      '<div class="login-cupom"><p><b>Agora entre para resgatar seu curso.</b></p>' +
+      '<p class="proximo-passo"><b>Próximo passo:</b> confira seu e-mail, copie seu cupom na caixa abaixo e toque em “Resgatar curso agora”. Como seu e-mail já foi confirmado nesta tela, não será pedido outro código.</p>' +
+      '<input type="email" id="emailResgateRevelado" placeholder="e-mail" autocomplete="email" value="' + (d.email || d0.email) + '">' +
+      '<input type="text" id="cupomResgateRevelado" placeholder="Copie seu cupom aqui" autocomplete="off" style="text-transform:uppercase" value="' + d.cupom + '">' +
+      '<input type="text" id="codigoResgateRevelado" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="Código de 6 dígitos enviado ao seu e-mail" style="display:none">' +
+      '<button class="resgatar-agora" id="btnResgateRevelado" type="button" onclick="resgatarCupomRevelado()">Resgatar curso agora</button>' +
+      '<div id="resultadoResgateRevelado"></div></div>';
     document.getElementById('btnLiberar').disabled = true;
+    document.getElementById('resultadoCupom').scrollIntoView({ behavior: 'smooth' });
   } catch (e) { aviso.textContent = e.message || 'Ocorreu um erro. Tente novamente.'; }
 }
 
@@ -420,184 +539,30 @@ document.getElementById('modal').addEventListener('click', function(e) {
   if (e.target === this) fechar();
 });
 </script>
-  <!-- PLAYER 371 — BikeIn'House: logo no meio pausa/play (tocando bike
-     vermelha, pausado bike verde, símbolo acima do pedivela),
-     ferramentas dos lados voltar/passar. Canto inferior esquerdo,
-     abaixo das redes sociais. Música só no primeiro clique/toque.
-     Metal 1 sempre primeiro; depois aleatório sem repetir estilo. -->
-<style>
-  #player-371{position:fixed;left:calc(8px + env(safe-area-inset-left));bottom:calc(8px + env(safe-area-inset-bottom));z-index:9000;display:none;width:min(220px,58vw);-webkit-tap-highlight-color:transparent}
-  #player-371.visivel{display:block}
-  #player-371 .faixa-atual{position:absolute;left:0;bottom:calc(100% + 6px);max-width:230px;padding:5px 10px;border-radius:999px;border:1px solid rgba(74,222,128,.35);background:rgba(5,10,7,.88);color:#dcfce7;font:600 12px/1.25 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 6px 18px rgba(0,0,0,.6);opacity:0;transform:translateY(4px);transition:opacity .25s ease,transform .25s ease;pointer-events:none}
-  #player-371 .faixa-atual.mostrar{opacity:1;transform:none}
-  #player-371 .arte{position:relative;line-height:0;filter:drop-shadow(0 6px 16px rgba(0,0,0,.65))}
-  #player-371 .arte img{width:100%;height:auto;display:block;pointer-events:none;user-select:none;-webkit-user-select:none}
-  #player-371 button{position:absolute;top:0;height:100%;border:0;background:transparent;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent}
-  #player-371 button:active{background:rgba(74,222,128,.14);border-radius:14px}
-  #player-371 #btn-371-anterior{left:0;width:25%}
-  #player-371 #btn-371-meio{left:25%;width:50%}
-  #player-371 #btn-371-proxima{right:0;width:25%}
-</style>
-<audio id="musica-fundo" preload="none"></audio>
-<div id="player-371" role="group" aria-label="Músicas BikeIn'House">
-  <div class="faixa-atual" id="faixa-atual-371" aria-live="polite"></div>
-  <div class="arte">
-    <img id="arte-371-tocando" src="assets/player-371/player-371-tocando.webp" alt="" aria-hidden="true">
-    <img id="arte-371-pausado" src="assets/player-371/player-371-pausado.webp" alt="" aria-hidden="true" style="display:none">
-    <button id="btn-371-anterior" type="button" aria-label="Música anterior" title="Música anterior"></button>
-    <button id="btn-371-meio" type="button" aria-label="Pausar música" aria-pressed="false" title="Pausar música"></button>
-    <button id="btn-371-proxima" type="button" aria-label="Próxima música" title="Próxima música"></button>
-  </div>
-</div>
-<script>
-  (function () {
-    var faixas = [
-      { titulo: 'Metal — Aço e Corrente 1', estilo: 'metal', src: 'assets/musicas/01-metal-aco-e-corrente-1.mp3' },
-      { titulo: 'Metal — Aço e Corrente 2', estilo: 'metal', src: 'assets/musicas/02-metal-aco-e-corrente-2.mp3' },
-      { titulo: 'Rock gaúcho — Bah, Minha Bike Voltou', estilo: 'rock-gaucho', src: 'assets/musicas/03-rock-gaucho-bah-minha-bike-voltou.mp3' },
-      { titulo: 'Campeira — No Galpão da BikeIn\'House', estilo: 'campeira', src: 'assets/musicas/04-campeira-no-galpao-da-bikeinhouse.mp3' },
-      { titulo: 'Reggae — Pedala Leve', estilo: 'reggae', src: 'assets/musicas/05-reggae-pedala-leve.mp3' },
-      { titulo: 'Paródia — O Pneu Furou de Novo', estilo: 'parodia', src: 'assets/musicas/06-parodia-o-pneu-furou-de-novo.mp3' },
-      { titulo: 'Carro de som — Atenção, Porto Alegre!', estilo: 'carro-de-som', src: 'assets/musicas/07-carro-de-som-atencao-porto-alegre.mp3' },
-      { titulo: 'Oficina na Bagagem', estilo: 'oficina', src: 'assets/musica-bikeinhouse.mp3' }
-    ];
-    var audio = document.getElementById('musica-fundo');
-    var player = document.getElementById('player-371');
-    var rotulo = document.getElementById('faixa-atual-371');
-    var btn = document.getElementById('btn-371-meio');
-    var btnAnterior = document.getElementById('btn-371-anterior');
-    var btnProxima = document.getElementById('btn-371-proxima');
-    var arteTocando = document.getElementById('arte-371-tocando');
-    var artePausado = document.getElementById('arte-371-pausado');
-    var VOLUME_ALVO = 1.0;
-    var iniciou = false;
-    var temporizadorRotulo = null;
-    function embaralhar(lista) {
-      var copia = lista.slice();
-      for (var i = copia.length - 1; i > 0; i--) {
-        var j = Math.floor(Math.random() * (i + 1));
-        var tmp = copia[i]; copia[i] = copia[j]; copia[j] = tmp;
-      }
-      return copia;
-    }
-    function montarFila(primeira, estiloAnterior) {
-      var restantes = faixas.map(function (_, i) { return i; })
-        .filter(function (i) { return i !== primeira; });
-      for (var tentativa = 0; tentativa < 200; tentativa++) {
-        var ordem = embaralhar(restantes);
-        var fila = primeira === null ? ordem : [primeira].concat(ordem);
-        var ok = true;
-        var anterior = estiloAnterior;
-        for (var k = 0; k < fila.length; k++) {
-          if (faixas[fila[k]].estilo === anterior) { ok = false; break; }
-          anterior = faixas[fila[k]].estilo;
-        }
-        if (ok) return fila;
-      }
-      return primeira === null ? restantes : [primeira].concat(restantes);
-    }
-    var fila = montarFila(0, null);
-    var posicao = 0;
-    function atual() { return fila[posicao]; }
-    function atualizarBotao() {
-      var tocando = !audio.paused;
-      arteTocando.style.display = tocando ? '' : 'none';
-      artePausado.style.display = tocando ? 'none' : '';
-      btn.setAttribute('aria-label', tocando ? 'Pausar música' : 'Retomar música');
-      btn.setAttribute('title', tocando ? 'Pausar música' : 'Retomar música');
-      btn.setAttribute('aria-pressed', tocando ? 'false' : 'true');
-    }
-    function mostrarRotulo() {
-      rotulo.textContent = faixas[atual()].titulo;
-      rotulo.classList.add('mostrar');
-      clearTimeout(temporizadorRotulo);
-      temporizadorRotulo = setTimeout(function () { rotulo.classList.remove('mostrar'); }, 3500);
-    }
-    function carregar(tocar) {
-      audio.src = faixas[atual()].src;
-      audio.load();
-      mostrarRotulo();
-      if (tocar) {
-        var promessa = audio.play();
-        if (promessa && promessa.catch) promessa.catch(function () {});
-      }
-      atualizarBotao();
-    }
-    function avancar(tocar) {
-      posicao++;
-      if (posicao >= fila.length) {
-        fila = montarFila(null, faixas[fila[fila.length - 1]].estilo);
-        posicao = 0;
-      }
-      carregar(tocar);
-    }
-    function voltar(tocar) {
-      if (posicao > 0) posicao--;
-      carregar(tocar);
-    }
-    function subirVolume() {
-      var passo = setInterval(function () {
-        if (audio.paused || audio.volume >= VOLUME_ALVO) {
-          audio.volume = VOLUME_ALVO;
-          clearInterval(passo);
-          return;
-        }
-        audio.volume = Math.min(VOLUME_ALVO, audio.volume + 0.05);
-      }, 100);
-    }
-    function iniciarMusica() {
-      if (iniciou) return;
-      if (!audio.src) carregar(false);
-      audio.volume = 0;
-      var promessa = audio.play();
-      if (promessa && promessa.then) {
-        promessa.then(function () {
-          iniciou = true;
-          player.classList.add('visivel');
-          mostrarRotulo();
-          atualizarBotao();
-          subirVolume();
-          removerOuvintes();
-        }).catch(function () {});
-      }
-    }
-    function removerOuvintes() {
-      document.removeEventListener('pointerdown', iniciarMusica);
-      document.removeEventListener('click', iniciarMusica);
-      document.removeEventListener('keydown', iniciarMusica);
-    }
-    document.addEventListener('pointerdown', iniciarMusica);
-    document.addEventListener('click', iniciarMusica);
-    document.addEventListener('keydown', iniciarMusica);
-    btn.addEventListener('click', function (e) {
-      e.stopPropagation();
-      if (audio.paused) {
-        audio.volume = VOLUME_ALVO;
-        audio.play();
-        mostrarRotulo();
-      } else {
-        audio.pause();
-      }
-      atualizarBotao();
-    });
-    btnAnterior.addEventListener('click', function (e) {
-      e.stopPropagation();
-      voltar(!audio.paused);
-    });
-    btnProxima.addEventListener('click', function (e) {
-      e.stopPropagation();
-      avancar(!audio.paused);
-    });
-    audio.addEventListener('ended', function () { avancar(true); });
-    audio.addEventListener('play', atualizarBotao);
-    audio.addEventListener('pause', atualizarBotao);
-  })();
-</script>
+  <!-- MUSICA DE FUNDO: mesma da pagina inicial, continua no curso -->
+  <audio id="musica-fundo" src="assets/musica-bikeinhouse.mp3" loop preload="auto"></audio>
+  <button id="btn-musica" type="button" aria-label="Pausar música" aria-pressed="false" title="Pausar música">
+    <svg id="icone-pausar" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1"/><rect x="14" y="4" width="5" height="16" rx="1"/></svg>
+    <svg id="icone-tocar" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display:none"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+  </button>
+  <script>
+    (function(){
+      var audio=document.getElementById('musica-fundo'),btn=document.getElementById('btn-musica');
+      var ip=document.getElementById('icone-pausar'),it=document.getElementById('icone-tocar'),iniciou=false;
+      function atualizar(){var t=!audio.paused;ip.style.display=t?'':'none';it.style.display=t?'none':'';btn.setAttribute('aria-label',t?'Pausar música':'Retomar música');btn.setAttribute('title',t?'Pausar música':'Retomar música');btn.setAttribute('aria-pressed',t?'false':'true');}
+      function iniciar(){if(iniciou)return;var pr=audio.play();if(pr&&pr.then)pr.then(function(){iniciou=true;btn.classList.add('visivel');atualizar();document.removeEventListener('pointerdown',iniciar);document.removeEventListener('click',iniciar);document.removeEventListener('keydown',iniciar);}).catch(function(){});}
+      document.addEventListener('pointerdown',iniciar);document.addEventListener('click',iniciar);document.addEventListener('keydown',iniciar);
+      iniciar(); /* tenta continuar sozinha; se o navegador barrar, comeca no primeiro toque */
+      btn.addEventListener('click',function(e){e.stopPropagation();if(audio.paused)audio.play();else audio.pause();atualizar();});
+      audio.addEventListener('play',atualizar);audio.addEventListener('pause',atualizar);
+    })();
+  </script>
 
   <nav class="redes-flutuantes" aria-label="Redes sociais BikeIn'House">
     <a class="btn-instagram-flutuante" href="https://www.instagram.com/bikeinhousee/" target="_blank" rel="noopener" aria-label="Instagram @bikeinhousee" title="Instagram @bikeinhousee"><svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="#ffffff" stroke="none"/></svg></a>
     <a class="btn-facebook-flutuante" href="https://www.facebook.com/bikeinhousee" target="_blank" rel="noopener" aria-label="Facebook @bikeinhousee" title="Facebook @bikeinhousee"><svg viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2.1-.1-2.1 0-3.6 1.3-3.6 3.7V11H8.3v3h2.4v7h2.8z"/></svg></a>
   </nav>
-<script src="assets/player-371/player-371.js?v=371-20261224-3125cm2" defer></script>
 </body>
 </html>
+
+<!-- Cupom sem prazo de validade e de uso único: só deixa de funcionar depois de resgatado uma vez. -->
