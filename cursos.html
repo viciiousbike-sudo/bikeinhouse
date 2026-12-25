@@ -156,14 +156,6 @@
     <input type="email" id="email" placeholder="e-mail" autocomplete="email">
     <input type="text" id="codigo" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="Código de 6 dígitos enviado ao seu e-mail" style="display:none">
     <button class="comprar" id="btnVerificar" onclick="verificar()">Enviar código</button>
-    <div class="login-cupom" id="loginCupomNormal">
-      <p><b>Já tem um cupom? Entre por aqui.</b></p>
-      <input type="email" id="emailCupomNormal" placeholder="e-mail" autocomplete="email">
-      <input type="text" id="cupomNormal" placeholder="Copie seu cupom aqui" autocomplete="off" style="text-transform:uppercase">
-      <input type="text" id="codigoCupomNormal" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="Código de 6 dígitos enviado ao seu e-mail" style="display:none">
-      <button class="comprar" id="btnCupomNormal" onclick="entrarCupomNormal()">Entrar com cupom</button>
-      <div id="resultadoCupomNormal"></div>
-    </div>
     <div id="opcoes" style="display:none">
       <button class="comprar opcao" id="botao-pagar" onclick="pagar()">Ir para o pagamento — R$ 29,99</button>
     </div>
@@ -178,7 +170,6 @@ var codigoEnviado = false;
 var cliquesFacebook = 0;
 var cliquesInstagram = 0;
 var arquivoInstagram = null;
-var codigoCupomNormalEnviado = false;
 var codigoResgateReveladoEnviado = false;
 var SERVIDOR = 'https://bikeinhouse-curso.bikeinhouse.workers.dev';
 var LINK_APLICATIVO = 'https://www.bikeinhousee.com.br/';
@@ -195,13 +186,13 @@ var LINK_CURSOS = 'https://www.bikeinhousee.com.br/cursos.html';
   document.getElementById('btnVerificar').style.display = 'block';
   document.getElementById('btnVerificar').textContent = 'Enviar código';
   document.getElementById('opcoes').style.display = 'none';
-  document.getElementById('emailCupomNormal').value = '';
-  document.getElementById('cupomNormal').value = '';
-  document.getElementById('codigoCupomNormal').value = '';
-  document.getElementById('codigoCupomNormal').style.display = 'none';
-  document.getElementById('btnCupomNormal').textContent = 'Entrar com cupom';
-  document.getElementById('resultadoCupomNormal').innerHTML = '';
-  codigoCupomNormalEnviado = false;
+  
+  
+  
+  
+  
+  
+  
   document.getElementById('aviso').textContent = '';
   document.getElementById('aviso').style.display = 'none';
   document.getElementById('modal').classList.add('aberto');
@@ -238,7 +229,7 @@ async function verificar() {
     aviso.textContent = 'Confirmando o código...';
     await chamar('/api/verificar-codigo', { email: d0.email, modulo: modulo, codigo: d0.codigo });
     document.getElementById('btnVerificar').style.display = 'none';
-    document.getElementById('opcoes').style.display = 'block';
+    document.getElementById('email').style.display = 'none'; document.getElementById('codigo').style.display = 'none'; document.getElementById('instrucao').textContent = 'Etapa 3 de 3 — Pagamento. Confira o curso e finalize a compra.'; aviso.textContent = 'E-mail confirmado.'; document.getElementById('opcoes').style.display = 'block';
   } catch (e) { aviso.textContent = e.message || 'Ocorreu um erro. Tente novamente.'; }
 }
 async function pagar() {
@@ -257,33 +248,6 @@ function mostrarDownloads(destino, d) {
     html += '<p><a href="' + x.download + '">Baixar: ' + x.titulo + '</a></p>';
   });
   document.getElementById(destino).innerHTML = html;
-}
-async function entrarCupomNormal() {
-  var aviso = document.getElementById('aviso');
-  var email = document.getElementById('emailCupomNormal').value.trim();
-  var cupom = document.getElementById('cupomNormal').value.trim();
-  var codigo = document.getElementById('codigoCupomNormal').value.trim();
-  aviso.style.display = 'block';
-  if (!email.includes('@')) { aviso.textContent = 'Digite seu e-mail na primeira caixa. Próximo passo: depois copie seu cupom na caixa abaixo.'; return; }
-  if (!cupom) { aviso.textContent = 'Copie seu cupom na caixa “Copie seu cupom aqui”. Próximo passo: toque em “Entrar com cupom”.'; return; }
-  try {
-    if (!codigoCupomNormalEnviado) {
-      aviso.textContent = 'Enviando o código de confirmação para o seu e-mail...';
-      await chamar('/api/ticket/codigo', { email: email });
-      codigoCupomNormalEnviado = true;
-      document.getElementById('codigoCupomNormal').style.display = 'block';
-      document.getElementById('codigoCupomNormal').focus();
-      document.getElementById('btnCupomNormal').textContent = 'Confirmar código e resgatar curso';
-      aviso.textContent = 'Código enviado. Próximo passo: abra seu e-mail, digite o código de 6 dígitos na caixa que apareceu e toque em “Confirmar código e resgatar curso”.';
-      return;
-    }
-    if (!/^\d{6}$/.test(codigo)) { aviso.textContent = 'Digite o código de 6 dígitos que chegou ao seu e-mail. Próximo passo: toque em “Confirmar código e resgatar curso”.'; return; }
-    aviso.textContent = 'Confirmando e liberando os 4 módulos...';
-    var d = await chamar('/api/ticket/resgatar', { email: email, codigo: codigo, ticket: cupom });
-    aviso.textContent = d.mensagem || 'Curso liberado.';
-    mostrarDownloads('resultadoCupomNormal', d);
-    document.getElementById('btnCupomNormal').disabled = true;
-  } catch (e) { aviso.textContent = (e.message || 'Ocorreu um erro. Tente novamente.') + ' Confira o e-mail e o cupom e tente outra vez.'; }
 }
 // Peças soltas: podem ser movidas para o meio da tela inteira. Durante o
 // arrasto passam atrás das letras; ao largar, nunca ficam por cima de
