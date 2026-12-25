@@ -213,7 +213,7 @@ function abrir(id, nome) {
   codigoEnviado = false;
   cliquesFacebook = 0;
   cliquesInstagram = 0;
-  document.getElementById('titulo').textContent = nome + (id === 'modelo-9' ? ' — R$ 1,00' : ' — R$ 29,99');
+  document.getElementById('titulo').textContent = nome + ' — R$ 29,99';
   document.getElementById('codigo').value = '';
   document.getElementById('codigo').style.display = 'none';
   document.getElementById('email').style.display = 'block';
@@ -276,18 +276,6 @@ async function pagar() {
     if (!d.checkoutLink) throw new Error('Não foi possível iniciar o pagamento. Tente novamente.');
     location.href = d.checkoutLink;
   } catch (e) { aviso.textContent = e.message || 'Ocorreu um erro. Tente novamente.'; }
-}
-  var aviso = document.getElementById('aviso');
-  aviso.style.display = 'block';
-  aviso.textContent = 'Etapa 3 de 4 — Compartilhe 1 vez no feed do Facebook ou do Instagram. Próximo passo: volte para esta tela e toque em “Revelar meu cupom”.';
-  prepararImagemInstagram();
-}
-  var pronto = cliquesFacebook >= 1 || cliquesInstagram >= 1;
-  if (pronto) {
-    var aviso = document.getElementById('aviso');
-    aviso.style.display = 'block';
-    aviso.textContent = 'Compartilhamento registrado. Próximo passo: toque em “Revelar meu cupom”. O cupom aparecerá nesta tela para copiar e também chegará ao seu e-mail.';
-  }
 }
 function mostrarDownloads(destino, d) {
   (d.downloads || []).forEach(function(x) {
