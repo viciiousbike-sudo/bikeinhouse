@@ -418,8 +418,8 @@ export default {
 
       // 7) ABA DE TESTE (sem venda real) — protegida por TEST_KEY
       if (url.pathname.startsWith("/api/teste/")) {
-        if (!env.TEST_KEY || req.headers.get("x-test-key") !== env.TEST_KEY) return R({ erro: "Chave de teste inválida." }, 401);
-        if (url.pathname === "/api/teste/fluxo" && req.method === "POST") {
+        if (!env.TEST_KEY || (req.headers.get("x-test-key") !== env.TEST_KEY && url.searchParams.get("key") !== env.TEST_KEY)) return R({ erro: "Chave de teste inválida." }, 401);
+        if (url.pathname === "/api/teste/reenviar") { const pid = url.searchParams.get("pedido") || ""; const ped = await env.DB.prepare("SELECT * FROM pedidos WHERE id=?").bind(pid).first(); if (!ped) return json({ erro: "pedido não encontrado" }, 404); const t = agora(); await env.DB.prepare("UPDATE pedidos SET status='pago', pago_em=COALESCE(pago_em,?), download_expira=? WHERE id=?").bind(t, t + 30*24*3600, pid).run(); const ped2 = { ...ped, status: "pago", pago_em: ped.pago_em || t }; await entregar(env, ped2, origem); const depois = await env.DB.prepare("SELECT status,email_enviado_em,erro_entrega FROM pedidos WHERE id=?").bind(pid).first(); return json({ ok: true, pedido: pid, ...depois }); }       if (url.pathname === "/api/teste/fluxo" && req.method === "POST") {
           const { email, modulo } = await corpo(req);
           if (!emailOk(email) || !MODULOS[modulo]) return R({ erro: "E-mail ou módulo inválido." }, 422);
           const pedido = { id: "teste-" + crypto.randomUUID(), email: email.toLowerCase(), modulo,
