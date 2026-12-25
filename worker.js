@@ -570,7 +570,7 @@ async function pedirCodigo(){msg.textContent='Enviando código…';
  const r=await fetch('/api/ticket/codigo',{method:'POST',headers:{'content-type':'application/json'},
  body:JSON.stringify({email:email.value})});const d=await r.json();
  msg.textContent=d.ok?'Etapa 2 de 3 — Código enviado. Próximo passo: abra seu e-mail, digite o código de 6 dígitos na caixa do código e toque em “Resgatar curso agora”.':d.erro+' Confira seu e-mail e seu cupom e tente outra vez.';}
-async function resgatar(){msg.textContent='Etapa 3 de 3 — Resgatando seu cupom e liberando os 4 módulos. Aguarde nesta tela.';
+async function resgatar(){msg.textContent='Etapa 3 de 3 — Resgatando seu cupom e liberando seu acesso. Aguarde nesta tela.';
  const r=await fetch('/api/ticket/resgatar',{method:'POST',headers:{'content-type':'application/json'},
  body:JSON.stringify({email:email.value,codigo:codigo.value,ticket:ticket.value,codigoModulo:codigoModulo})});
  const d=await r.json();msg.textContent=d.mensagem||d.erro;
@@ -715,7 +715,7 @@ async function resgatarCupomRevelado(){
    msg.textContent='Código enviado. Próximo passo: digite o código de 6 dígitos que chegou ao seu e-mail e toque novamente em “Resgatar curso agora”.';return;}
   codigoUsado=codigoNovo;codigoModulo='';
   if(!/^\d{6}$/.test(codigoUsado)){msg.textContent='Digite o código de 6 dígitos que chegou ao seu e-mail. Próximo passo: toque em “Resgatar curso agora”.';return;}}
- msg.textContent='Etapa 4 de 4 — Resgatando seu cupom e liberando os 4 módulos. Aguarde nesta tela.';
+ msg.textContent='Etapa 4 de 4 — Resgatando seu cupom e liberando o Módulo 1. Aguarde nesta tela.';
  const r=await fetch('/api/ticket/resgatar',{method:'POST',headers:{'content-type':'application/json'},
  body:JSON.stringify({email:emailResgate,codigo:codigoUsado,ticket:cupomResgate,codigoModulo:codigoModulo})});
  const d=await r.json();msg.textContent=d.mensagem||(d.erro+' Confira o e-mail e o cupom logo abaixo e tente outra vez.');
