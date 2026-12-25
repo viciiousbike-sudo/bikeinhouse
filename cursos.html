@@ -36,13 +36,11 @@
   .modal.aberto { display: flex; }
   .caixa { background: #111; border: 1px solid #66ff33; border-radius: 14px; padding: 22px; max-width: 460px; width: 100%; max-height: 92vh; overflow-y: auto; font-size: 18px; }
   .caixa .opcao { margin-top: 12px; }
-  .caixa .barganha { background: #fff; }
   .caixa .comprar:disabled { background: #444; color: #bbb; }
   .cupom { border: 2px dashed #66ff33; border-radius: 12px; padding: 16px; text-align: center; margin-top: 14px; }
   .cupom b { font-size: 26px; color: #66ff33; word-break: break-all; }
   .resgatar-agora { display: block; width: 100%; background: #66ff33; color: #000; font-size: 26px; font-weight: bold; text-align: center; text-decoration: none; padding: 22px; border: none; border-radius: 14px; margin-top: 16px; cursor: pointer; }
   .login-cupom { border: 1px solid #66ff33; border-radius: 14px; padding: 16px; margin-top: 18px; background: #0a0a0a; }
-  .proximo-passo { background: #111; border-left: 5px solid #66ff33; padding: 12px; border-radius: 8px; }
   .cupom-copiavel { text-align: center; font-size: 24px !important; font-weight: bold; color: #66ff33 !important; letter-spacing: 1px; }
   .caixa a { color: #66ff33; }
   .caixa h3 { margin-bottom: 8px; }
@@ -63,23 +61,21 @@
   @keyframes flutuar { from { translate: 0 -3px; } to { translate: 0 4px; } }
   @keyframes girar { to { rotate: 360deg; } }
   .aviso { color: #ffcc33; font-size: 13px; margin-top: 10px; display: none; }
-  #btn-musica{position:fixed;right:14px;bottom:14px;z-index:9000;width:48px;height:48px;border-radius:50%;border:2px solid #4ade80;background:rgba(5,10,7,.88);color:#4ade80;display:none;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.6),0 0 12px rgba(74,222,128,.35);-webkit-tap-highlight-color:transparent}
+  #btn-musica{position:fixed;right:14px;top:calc(14px + env(safe-area-inset-top));z-index:9000;width:48px;height:48px;border-radius:50%;border:2px solid #4ade80;background:rgba(5,10,7,.88);color:#4ade80;display:none;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.6),0 0 12px rgba(74,222,128,.35);-webkit-tap-highlight-color:transparent}
   #btn-musica.visivel{display:flex} #btn-musica:active{transform:scale(.94)}
 
     /* Botões flutuantes fixos das redes sociais (Facebook e Instagram) */
-    .redes-flutuantes{position:fixed;left:calc(14px + env(safe-area-inset-left));bottom:calc(14px + env(safe-area-inset-bottom));z-index:9;display:flex;flex-direction:column;gap:10px}
-    .redes-flutuantes a{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.6),0 0 12px rgba(74,222,128,.25);border:2px solid rgba(255,255,255,.85);-webkit-tap-highlight-color:transparent;transition:transform .15s ease}
+    .redes-flutuantes{position:fixed;right:74px;top:calc(14px + env(safe-area-inset-top));z-index:9;display:flex;flex-direction:column;gap:10px}
+    .redes-flutuantes a{width:39px;height:39px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.6),0 0 12px rgba(74,222,128,.25);border:2px solid rgba(255,255,255,.85);-webkit-tap-highlight-color:transparent;transition:transform .15s ease}
     .redes-flutuantes a:active{transform:scale(.94)}
     .redes-flutuantes .btn-instagram-flutuante{background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)}
     .redes-flutuantes .btn-facebook-flutuante{background:#1877f2}
-    .redes-flutuantes svg{width:27px;height:27px;display:block}
-  /* Folha 1 aprovada: setor Cursos limpo/minimalista (somente visual) */ body{background:#fff;color:#111;} header{background:#fff;padding:24px 16px 4px;} .logo-topo{display:block;width:min(340px,86vw);height:auto;margin:0 auto 12px;background:#fff;object-fit:contain;filter:invert(1) hue-rotate(180deg);} header h1{color:#111;font-size:30px;letter-spacing:-.5px;} header h1 span{color:#2e9e12;} header p{color:#555;line-height:1.45;max-width:640px;margin:8px auto 0;} .oferta{max-width:760px;margin:16px auto 2px;padding:0 16px;text-align:center;} .oferta .tickets{display:inline-block;background:#111;color:#fff;font-weight:800;letter-spacing:.07em;padding:8px 16px;border-radius:999px;font-size:13px;} .oferta .preco-destaque{margin:14px 0 2px;font-size:19px;color:#555;} .oferta .preco-destaque s{color:#999;} .oferta .preco-destaque strong{font-size:34px;color:#111;white-space:nowrap;letter-spacing:-1px;} .oferta .off{display:inline-block;background:#66ff33;color:#000;font-weight:800;border-radius:8px;padding:4px 10px;font-size:16px;vertical-align:middle;} .cta-linha{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:16px 0 4px;} .cta-linha button{font-family:inherit;font-size:16px;font-weight:800;border-radius:12px;padding:15px 22px;cursor:pointer;} .cta-comprar{background:#66ff33;color:#000;border:none;} .cta-compartilhar{background:#fff;color:#111;border:2px solid #111;} .grid{max-width:1180px;padding:24px 16px 30px;gap:22px;} .card{background:#fff;border:1px solid #e7e7e7;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.07);} .card img{width:100%;display:block;} .card .info{padding:18px;} .card h2{color:#111;font-size:19px;} .card p{color:#666;font-size:14px;line-height:1.45;} .preco{color:#111;font-size:30px;} .preco .de{color:#999;font-size:16px;} .preco .off{background:#66ff33;color:#000;font-size:14px;padding:3px 9px;} .comprar{background:#66ff33;color:#000;font-size:17px;font-weight:800;letter-spacing:.02em;padding:15px;border-radius:12px;} footer{color:#777;} footer a{color:#2e9e12;font-weight:700;} .modal{background:rgba(17,17,17,.55);} .caixa{background:#fff !important;color:#111 !important;border:1px solid #e7e7e7;box-shadow:0 18px 50px rgba(0,0,0,.18);} .caixa h3{color:#111;} .caixa p{color:#555;} .caixa input{background:#fff !important;color:#111 !important;border:1px solid #ccc !important;} .opcao{background:#fff !important;color:#111 !important;border:1px solid #ddd !important;} .fechar{color:#111 !important;} </style>
+    .redes-flutuantes svg{width:20px;height:20px;display:block}
 </style></head>
 <body>
 <header>  <img class="logo-topo" src="assets/loja/logo-bikeinhouse-crop.jpg" alt="BikeIn'House">
   <h1>Cursos <span>BikeIn'House</span></h1>
   <p>Guias técnicos de diagnóstico de bicicleta, patinete e scooter elétricos.<br>Escolha o módulo, crie seu cadastro com o código do e-mail e pague — ou barganhe compartilhando e ganhe o curso.</p>
-</header> <section class="oferta" aria-label="Oferta dos cursos">   <span class="tickets">SOMENTE 50 TICKETS</span>   <p class="preco-destaque">De <s>R$ 119,96</s> por <strong>R$ 29,99</strong> <span class="off">-75%</span></p>   <div class="cta-linha">     <button type="button" class="cta-comprar" onclick="document.querySelector('.grid').scrollIntoView({behavior:'smooth'})">QUERO COMPRAR</button>     <button type="button" class="cta-compartilhar" onclick="abrir('parte-1','120 Diagnósticos — Parte 1')">Compartilhe para ganhar o Módulo 1 gratuito</button>   </div> </section>
 
 <div class="grid">
   <div class="card">
@@ -118,15 +114,7 @@
       <button class="comprar" onclick="abrir('montagem','30 Diagnósticos — Montagem e Kit Elétrico')">QUERO COMPRAR</button>
     </div>
   </div>
-  <div class="card">
-    <img src="assets/modelo-9-casinha-oficina.png" alt="Modelo 9 — Casinha Oficina">
-    <div class="info">
-      <h2>Modelo 9 — Casinha Oficina</h2>
-      <p>Imagem Modelo 9 — Casinha Oficina.</p>
-      <div class="preco">R$ 1,00</div>
-      <button class="comprar" onclick="abrir('modelo-9','Modelo 9 — Casinha Oficina')">QUERO COMPRAR</button>
-    </div>
-  </div>
+  
 </div>
 
 <footer>
@@ -170,7 +158,6 @@
     <button class="comprar" id="btnVerificar" onclick="verificar()">Enviar código</button>
     <div class="login-cupom" id="loginCupomNormal">
       <p><b>Já tem um cupom? Entre por aqui.</b></p>
-      <p class="proximo-passo"><b>Próximo passo:</b> digite seu e-mail, copie seu cupom na caixa abaixo e toque em “Entrar com cupom”. Depois, enviaremos um código de 6 dígitos para confirmar que o e-mail é seu.</p>
       <input type="email" id="emailCupomNormal" placeholder="e-mail" autocomplete="email">
       <input type="text" id="cupomNormal" placeholder="Copie seu cupom aqui" autocomplete="off" style="text-transform:uppercase">
       <input type="text" id="codigoCupomNormal" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="Código de 6 dígitos enviado ao seu e-mail" style="display:none">
@@ -178,17 +165,12 @@
       <div id="resultadoCupomNormal"></div>
     </div>
     <div id="opcoes" style="display:none">
-      <p style="margin-top:16px"><b>Etapa 3 de 4 — Escolha como quer liberar o curso.</b></p><p class="proximo-passo"><b>Próximo passo:</b> toque em pagamento para pagar, ou toque em barganha para compartilhar 1 vez no feed e revelar seu cupom sem pagar.</p>
       <button class="comprar opcao" id="botao-pagar" onclick="pagar()">Ir para o pagamento — R$ 29,99</button>
-      <button class="comprar opcao barganha" onclick="mostrarBarganha()">Barganhar: compartilhar e ganhar o curso</button>
     </div>
-    <div id="painelBarganha" style="display:none">
-      <p class="proximo-passo"><b>Etapa 3 de 4 — Compartilhe para revelar o cupom.</b> Compartilhe 1 vez no feed do Facebook ou do Instagram. <b>Próximo passo:</b> depois de compartilhar, volte para esta tela e toque em “Revelar meu cupom”.</p>
       <p style="margin-top:16px">Compartilhe o aplicativo <b>1 vez no seu feed do Facebook ou 1 vez no feed do Instagram</b> e ganhe um cupom que libera os <b>4 módulos sem pagamento</b>. Um cupom por e-mail.</p>
       <p><b>Regra do Instagram:</b> tem que mandar <b>no feed</b> (publicação no perfil), não no story. Ao tocar no botão do Instagram, escolha o Instagram na tela do celular e publique no feed.</p>
       <img src="assets/compartilhar/arte-cliente-compartilha.png" alt="BikeIn'House — oficina domiciliar somente em Porto Alegre, loja e cursos para todo o Brasil" style="width:100%;border-radius:10px;border:1px solid #66ff33;margin-bottom:12px">
       <p>Este é o material que vai ser compartilhado, com este texto pronto:</p>
-      <p id="textoCompartilhar" style="background:#000;border:1px solid #444;border-radius:10px;padding:12px;white-space:pre-line;text-align:left">Conheçam a BikeIn'House! 🚲🏠
 
 São + de 15 anos de oficina, agora em um aplicativo completo.
 
@@ -198,7 +180,6 @@ São + de 15 anos de oficina, agora em um aplicativo completo.
 
 🎓 Cursos Profissionais para todo o Brasil, com formação técnica para quem quer aprender de verdade.
 
-E tem a barganha do curso: compartilhe 1 vez no feed e ganhe o curso. Mas corre: são somente 50 tickets disponíveis! Corre ou vai perder!
 
 A Escola BikeIn'House também está chegando.
 
@@ -206,13 +187,6 @@ Entrem pelo site e conheçam tudo:
 https://www.bikeinhousee.com.br/
 
 BikeIn'House — a oficina que vai até você em Porto Alegre e o conhecimento que vai com você para todo o Brasil.</p>
-      <button class="comprar opcao barganha" id="btnFacebook" onclick="compartilharFacebook()">Compartilhar no meu feed do Facebook — 0 de 1</button>
-      <p id="contadorFacebook">Facebook: 0 de 1 compartilhamento</p>
-      <button class="comprar opcao barganha" id="btnInstagram" onclick="compartilharInstagram()" disabled>Preparando a imagem do feed do Instagram...</button>
-      <p id="contadorInstagram">Instagram (feed): 0 de 1 compartilhamento</p>
-      <p class="proximo-passo"><b>Próximo passo:</b> depois de compartilhar, toque no botão abaixo para revelar seu cupom. Ele aparecerá nesta tela para copiar e também será enviado para o seu e-mail.</p>
-      <button class="comprar opcao" id="btnLiberar" onclick="liberarCupom()" disabled>Revelar meu cupom</button>
-      <div id="resultadoCupom"></div>
     </div>
     <p class="aviso" id="aviso"></p>
     <button class="fechar" onclick="fechar()">Fechar</button>
@@ -230,8 +204,6 @@ var codigoResgateReveladoEnviado = false;
 var SERVIDOR = 'https://bikeinhouse-curso.bikeinhouse.workers.dev';
 var LINK_APLICATIVO = 'https://www.bikeinhousee.com.br/';
 var LINK_CURSOS = 'https://www.bikeinhousee.com.br/cursos.html';
-var TEXTO_COMPARTILHAR = "Conheçam a BikeIn'House! 🚲🏠\n\nSão + de 15 anos de oficina, agora em um aplicativo completo.\n\n🚲 Oficina domiciliar somente em Porto Alegre: conforto, sem deslocamento.\n\n🛒 Loja de Patrocinadores para todo o Brasil, com materiais para atletas.\n\n🎓 Cursos Profissionais para todo o Brasil, com formação técnica para quem quer aprender de verdade.\n\nE tem a barganha do curso: compartilhe 1 vez no feed e ganhe o curso. Mas corre: são somente 50 tickets disponíveis! Corre ou vai perder!\n\nA Escola BikeIn'House também está chegando.\n\nEntrem pelo site e conheçam tudo:\nhttps://www.bikeinhousee.com.br/\n\nBikeIn'House — a oficina que vai até você em Porto Alegre e o conhecimento que vai com você para todo o Brasil.";
-function copiarTextoCompartilhar() {
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(TEXTO_COMPARTILHAR).catch(function() {});
   }
@@ -248,8 +220,6 @@ function abrir(id, nome) {
   document.getElementById('btnVerificar').style.display = 'block';
   document.getElementById('btnVerificar').textContent = 'Enviar código';
   document.getElementById('opcoes').style.display = 'none';
-  document.getElementById('painelBarganha').style.display = 'none';
-  document.getElementById('resultadoCupom').innerHTML = '';
   document.getElementById('emailCupomNormal').value = '';
   document.getElementById('cupomNormal').value = '';
   document.getElementById('codigoCupomNormal').value = '';
@@ -257,12 +227,6 @@ function abrir(id, nome) {
   document.getElementById('btnCupomNormal').textContent = 'Entrar com cupom';
   document.getElementById('resultadoCupomNormal').innerHTML = '';
   codigoCupomNormalEnviado = false;
-  document.getElementById('contadorFacebook').textContent = 'Facebook: 0 de 1 compartilhamento';
-  document.getElementById('btnFacebook').textContent = 'Compartilhar no meu feed do Facebook — 0 de 1';
-  document.getElementById('contadorInstagram').textContent = 'Instagram (feed): 0 de 1 compartilhamento';
-  document.getElementById('btnInstagram').textContent = arquivoInstagram ? 'Compartilhar no feed do Instagram — 0 de 1' : 'Preparando a imagem do feed do Instagram...';
-  document.getElementById('btnInstagram').disabled = !arquivoInstagram;
-  document.getElementById('btnLiberar').disabled = true;
   document.getElementById('aviso').textContent = '';
   document.getElementById('aviso').style.display = 'none';
   document.getElementById('modal').classList.add('aberto');
@@ -300,7 +264,6 @@ async function verificar() {
     await chamar('/api/verificar-codigo', { email: d0.email, modulo: modulo, codigo: d0.codigo });
     document.getElementById('btnVerificar').style.display = 'none';
     document.getElementById('opcoes').style.display = 'block';
-    aviso.textContent = 'E-mail confirmado. Próximo passo: escolha pagamento ou barganha logo abaixo.';
   } catch (e) { aviso.textContent = e.message || 'Ocorreu um erro. Tente novamente.'; }
 }
 async function pagar() {
@@ -314,17 +277,12 @@ async function pagar() {
     location.href = d.checkoutLink;
   } catch (e) { aviso.textContent = e.message || 'Ocorreu um erro. Tente novamente.'; }
 }
-function mostrarBarganha() {
   var aviso = document.getElementById('aviso');
   aviso.style.display = 'block';
   aviso.textContent = 'Etapa 3 de 4 — Compartilhe 1 vez no feed do Facebook ou do Instagram. Próximo passo: volte para esta tela e toque em “Revelar meu cupom”.';
   prepararImagemInstagram();
-  document.getElementById('painelBarganha').style.display = 'block';
-  document.getElementById('painelBarganha').scrollIntoView({ behavior: 'smooth' });
 }
-function conferirBarganha() {
   var pronto = cliquesFacebook >= 1 || cliquesInstagram >= 1;
-  document.getElementById('btnLiberar').disabled = !pronto;
   if (pronto) {
     var aviso = document.getElementById('aviso');
     aviso.style.display = 'block';
@@ -332,7 +290,6 @@ function conferirBarganha() {
   }
 }
 function mostrarDownloads(destino, d) {
-  var html = '<p class="proximo-passo"><b>Pronto! Curso liberado.</b> Próximo passo: toque em cada módulo abaixo para baixar. Os 4 PDFs também foram enviados para o seu e-mail, um e-mail por módulo.</p>';
   (d.downloads || []).forEach(function(x) {
     html += '<p><a href="' + x.download + '">Baixar: ' + x.titulo + '</a></p>';
   });
@@ -407,14 +364,10 @@ async function resgatarCupomRevelado() {
   } catch (e) { aviso.textContent = (e.message || 'Ocorreu um erro. Tente novamente.') + ' Confira o e-mail e o cupom logo abaixo e tente outra vez.'; }
 }
 function compartilharFacebook() {
-  copiarTextoCompartilhar();
   window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(LINK_CURSOS) + '&quote=' + encodeURIComponent(TEXTO_COMPARTILHAR), '_blank');
   if (cliquesFacebook < 1) cliquesFacebook++;
-  document.getElementById('contadorFacebook').textContent = 'Facebook: ' + cliquesFacebook + ' de 1 compartilhamento';
-  document.getElementById('btnFacebook').textContent = cliquesFacebook >= 1
     ? '✓ Facebook — 1 de 1 compartilhamento no feed'
     : 'Compartilhar no meu feed do Facebook — ' + cliquesFacebook + ' de 1';
-  conferirBarganha();
 }
 // Instagram sem baixar nada: a arte autorizada do feed (1080x1350) é compartilhada pelo
 // próprio celular. Precisa estar carregada ANTES do toque, senão o
@@ -426,7 +379,6 @@ async function prepararImagemInstagram() {
     if (!resposta.ok) throw new Error('imagem não carregou');
     var blob = await resposta.blob();
     arquivoInstagram = new File([blob], 'bikeinhouse-feed.png', { type: 'image/png' });
-    var btn = document.getElementById('btnInstagram');
     if (navigator.share && navigator.canShare && navigator.canShare({ files: [arquivoInstagram] })) {
       btn.disabled = false;
       btn.textContent = cliquesInstagram >= 1 ? '✓ Instagram — 1 de 1 compartilhamento no feed' : 'Compartilhar no feed do Instagram — 0 de 1';
@@ -434,7 +386,6 @@ async function prepararImagemInstagram() {
       btn.textContent = 'Instagram: só pelo celular';
     }
   } catch (e) {
-    document.getElementById('btnInstagram').textContent = 'Instagram: imagem não carregou';
   }
 }
 async function compartilharInstagram() {
@@ -443,9 +394,6 @@ async function compartilharInstagram() {
   try {
     await navigator.share({ files: [arquivoInstagram], title: "BikeIn'House", text: TEXTO_COMPARTILHAR });
     if (cliquesInstagram < 1) cliquesInstagram++;
-    document.getElementById('contadorInstagram').textContent = 'Instagram (feed): ' + cliquesInstagram + ' de 1 compartilhamento';
-    document.getElementById('btnInstagram').textContent = '✓ Instagram — 1 de 1 compartilhamento no feed';
-    conferirBarganha();
   } catch (e) {
     if (!e || e.name !== 'AbortError') {
       aviso.style.display = 'block';
@@ -463,20 +411,16 @@ async function liberarCupom() {
       modulo: modulo, facebook: cliquesFacebook, instagram: cliquesInstagram });
     aviso.textContent = 'Etapa 4 de 4 — Cupom revelado. Ele também foi enviado para o seu e-mail. Próximo passo: copie o cupom, confira os dados logo abaixo e toque em “Resgatar curso agora”.';
     codigoResgateReveladoEnviado = false;
-    document.getElementById('resultadoCupom').innerHTML =
       '<div class="cupom"><p><b>Seu cupom foi revelado.</b></p>' +
       '<p>Ele também foi enviado para o seu e-mail. Copie o cupom abaixo:</p>' +
       '<input class="cupom-copiavel" id="cupomRevelado" readonly value="' + d.cupom + '" aria-label="Seu cupom">' +
       '<button class="comprar" type="button" onclick="copiarCupomRevelado()">Copiar cupom</button></div>' +
       '<div class="login-cupom"><p><b>Agora entre para resgatar seu curso.</b></p>' +
-      '<p class="proximo-passo"><b>Próximo passo:</b> confira seu e-mail, copie seu cupom na caixa abaixo e toque em “Resgatar curso agora”. Como seu e-mail já foi confirmado nesta tela, não será pedido outro código.</p>' +
       '<input type="email" id="emailResgateRevelado" placeholder="e-mail" autocomplete="email" value="' + (d.email || d0.email) + '">' +
       '<input type="text" id="cupomResgateRevelado" placeholder="Copie seu cupom aqui" autocomplete="off" style="text-transform:uppercase" value="' + d.cupom + '">' +
       '<input type="text" id="codigoResgateRevelado" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="Código de 6 dígitos enviado ao seu e-mail" style="display:none">' +
       '<button class="resgatar-agora" id="btnResgateRevelado" type="button" onclick="resgatarCupomRevelado()">Resgatar curso agora</button>' +
       '<div id="resultadoResgateRevelado"></div></div>';
-    document.getElementById('btnLiberar').disabled = true;
-    document.getElementById('resultadoCupom').scrollIntoView({ behavior: 'smooth' });
   } catch (e) { aviso.textContent = e.message || 'Ocorreu um erro. Tente novamente.'; }
 }
 
