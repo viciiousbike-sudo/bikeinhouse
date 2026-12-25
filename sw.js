@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bikeinhouse-v28-player-371-todas-paginas';
+const CACHE_NAME = 'bikeinhouse-v29-player-371-3125cm2-flutuantes';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
