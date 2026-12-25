@@ -544,7 +544,7 @@ button{background:#66ff33;border:0;font-weight:bold}a{color:#66ff33}
 button.grande{font-size:24px;padding:20px;margin:16px 0}
 .aviso{background:#111;border:1px solid #66ff33;border-radius:12px;padding:16px}</style></head><body>
 <h1>Resgatar <span>curso</span></h1>
-<p>Seu cupom dá acesso aos <b>4 módulos do curso sem pagamento</b>, uma única vez.</p>
+<p>Seu cupom dá acesso <b>sem pagamento</b>, uma única vez, ao módulo indicado no seu cupom.</p>
 <p class="aviso" id="orientacao"><b>Etapa 1 de 3 — Entre com seu e-mail e seu cupom.</b> Digite seu e-mail na primeira caixa, copie seu cupom na segunda caixa e toque em “Enviar código para o meu e-mail”. <b>Próximo passo:</b> você receberá um código de 6 dígitos para confirmar que o e-mail é seu.</p>
 <input id="email" type="email" placeholder="e-mail" autocomplete="email">
 <input id="ticket" placeholder="Copie seu cupom aqui" autocomplete="off" style="text-transform:uppercase">
@@ -720,7 +720,7 @@ async function resgatarCupomRevelado(){
  body:JSON.stringify({email:emailResgate,codigo:codigoUsado,ticket:cupomResgate,codigoModulo:codigoModulo})});
  const d=await r.json();msg.textContent=d.mensagem||(d.erro+' Confira o e-mail e o cupom logo abaixo e tente outra vez.');
  if(d.downloads){document.getElementById('resultadoResgateRevelado').innerHTML=
-  '<p class="proximo-passo"><b>Pronto! Curso liberado.</b> Próximo passo: toque em cada módulo abaixo para baixar. Os 4 PDFs também foram enviados para o seu e-mail, um e-mail por módulo.</p>'+
+  '<p class="proximo-passo"><b>Pronto! Módulo 1 liberado.</b> Próximo passo: toque no Módulo 1 abaixo para baixar. Os 4 PDFs também foram enviados para o seu e-mail, um e-mail por módulo.</p>'+
   d.downloads.map(function(x){return '<p><a href="'+x.download+'">Baixar: '+x.titulo+'</a></p>';}).join('');
   document.getElementById('btnResgateRevelado').disabled=true;}}
 async function liberar(){msg.textContent='Revelando seu cupom e enviando uma cópia para o seu e-mail…';
