@@ -551,7 +551,7 @@ button.grande{font-size:24px;padding:20px;margin:16px 0}
 <button onclick="pedirCodigo()">Enviar código para o meu e-mail</button>
 <p class="aviso"><b>Etapa 2 de 3 — Confirme seu e-mail.</b> Depois de tocar no botão acima, abra seu e-mail, copie o código de 6 dígitos e cole na caixa abaixo. <b>Próximo passo:</b> toque em “Resgatar curso agora”.</p>
 <input id="codigo" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="Código de 6 dígitos enviado ao seu e-mail">
-<p class="aviso"><b>Etapa 3 de 3 — Libere seu curso.</b> Confira o e-mail, o cupom e o código. <b>Próximo passo:</b> toque no botão verde grande abaixo. Os 4 módulos serão liberados nesta tela e enviados para o seu e-mail.</p>
+<p class="aviso"><b>Etapa 3 de 3 — Libere seu curso.</b> Confira o e-mail, o cupom e o código. <b>Próximo passo:</b> toque no botão verde grande abaixo. O módulo indicado no seu cupom será liberado nesta tela e enviado para o seu e-mail.</p>
 <button class="grande" id="btnResgatar" onclick="resgatar()">Resgatar curso agora</button>
 <p id="msg"></p><div id="links"></div>
 <script>
