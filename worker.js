@@ -91,7 +91,7 @@ async function picpayCriarCobranca(env, pedido, modulo, origem) {
     charge: {
       details: { description: `BikeIn'House — ${modulo.titulo} (${modulo.tipo})`, expiresAt: expira },
       amounts: { product: modulo.precoCentavos },
-      payment: { methods: ["CREDIT_CARD", "BRCODE"], brcode_arrangements: ["PIX"] },
+      payment: { methods: ["CREDIT_CARD", "BRCODE"], brcode_arrangements: ["PIX"] }, redirect_url: origem + "/obrigado?pedido=" + pedido.id,
     },
     options: { card_max_installment_number: 1, allow_create_pix_key: true },
   };
@@ -112,7 +112,7 @@ async function picpayCriarCobranca(env, pedido, modulo, origem) {
   return { paymentLinkId, checkoutLink };
 }
 
-async function entregar(env, pedido, origem, { isencao = false } = {}) {
+async function reconciliarPicPay(env, pedido, origem) { if (!pedido || pedido.status !== "aguardando_pagamento" || !pedido.payment_link_id) return pedido; try { const tk = await picpayToken(env); const r = await fetch((env.PICPAY_BASE || PICPAY_BASE_PADRAO) + "/v1/paymentlink/" + pedido.payment_link_id, { headers: { authorization: "Bearer " + tk } }); if (!r.ok) { console.log("reconciliar picpay http", r.status, pedido.id); return pedido; } const d = await r.json().catch(() => null); const total = Number((d && d.charge && d.charge.details && d.charge.details.totalSales) || 0); console.log("reconciliar picpay", pedido.id, "totalSales", total); if (total < 1) return pedido; const t = agora(); await env.DB.prepare("UPDATE pedidos SET status='pago', pago_em=COALESCE(pago_em,?) WHERE id=?").bind(t, pedido.id).run(); const p2 = { ...pedido, status: "pago", pago_em: pedido.pago_em || t }; try { await entregar(env, p2, origem); } catch (e) { await env.DB.prepare("UPDATE pedidos SET erro_entrega=? WHERE id=?").bind(String(e).slice(0, 500), pedido.id).run(); } return p2; } catch (e) { console.log("reconciliar picpay erro", String(e)); return pedido; } } async function entregar(env, pedido, origem, { isencao = false } = {}) {
   const modulo = MODULOS[pedido.modulo];
   const link = `${origem}/download/${pedido.download_token}`;
   await enviarEmail(env, {
@@ -229,7 +229,7 @@ export default {
         if (!env.PICPAY_WEBHOOK_KEY || (req.headers.get("authorization") !== env.PICPAY_WEBHOOK_KEY
           && req.headers.get("x-seller-token") !== env.PICPAY_WEBHOOK_KEY))
           return R({ erro: "Não autorizado." }, 401);
-        const ev = await corpo(req);
+        const ev = await corpo(req); console.log("webhook picpay recebido", ev && ev.data && ev.data.transaction && ev.data.transaction.status, ev && ev.data && ev.data.charge && ev.data.charge.paymentLinkId);
         const charge = ev?.data?.charge || {}, tx = ev?.data?.transaction || {};
         const pedido = charge.paymentLinkId
           ? await env.DB.prepare("SELECT * FROM pedidos WHERE payment_link_id=?").bind(charge.paymentLinkId).first() : null;
@@ -251,10 +251,10 @@ export default {
       // 4) Status p/ tela de obrigado (download na tela)
       const mStatus = url.pathname.match(/^\/api\/pedido\/([\w-]+)\/status$/);
       if (mStatus && req.method === "GET") {
-        const p = await env.DB.prepare("SELECT id,modulo,status,download_token FROM pedidos WHERE id=?").bind(mStatus[1]).first();
-        if (!p) return R({ erro: "Pedido não encontrado." }, 404);
-        return R({ status: p.status, modulo: p.modulo,
-          download: p.status === "pago" ? `${origem}/download/${p.download_token}` : null });
+        const p = await env.DB.prepare("SELECT * FROM pedidos WHERE id=?").bind(mStatus[1]).first();
+        if (!p) return R({ erro: "Pedido não encontrado." }, 404); const p2 = await reconciliarPicPay(env, p, origem);
+        return R({ status: p2.status, modulo: p2.modulo,
+          download: p2.status === "pago" ? origem + "/download/" + p2.download_token : null });
       }
 
       // 5) Download do PDF (token, 30 dias)
