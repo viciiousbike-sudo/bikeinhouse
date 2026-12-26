@@ -1,13 +1,15 @@
 {
   "name": "bikeinhouse-curso",
-  "main": "worker.js",
+  "main": "worker-com-whatsapp.js",
   "compatibility_date": "2026-12-23",
   "d1_databases": [{ "binding": "DB", "database_name": "bikeinhouse-curso", "database_id": "2730df58-66fb-4ac4-98ab-f40d43d4caf6" }],
   "kv_namespaces": [{ "binding": "PDFS", "id": "0e5158a0da4447998fe834366fc473cf" }],
   "vars": {
     "SITE_ORIGIN": "https://www.bikeinhousee.com.br",
     "EMAIL_FROM": "BikeIn'House <cursos@bikeinhousee.com.br>",
-    "OWNER_EMAIL": "viciiousbike@gmail.com"
+    "OWNER_EMAIL": "viciiousbike@gmail.com",
+    "WHATSAPP_PHONE_NUMBER_ID": "244047620446817",
+    "WHATSAPP_GRAPH_VERSION": "v22.0"
   },
   "observability": { "enabled": true, "logs": { "enabled": true, "head_sampling_rate": 1 } }
 }
