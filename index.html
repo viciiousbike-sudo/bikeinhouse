@@ -27,7 +27,7 @@
   <meta name="twitter:description" content="Oficina domiciliar em Porto Alegre. Venda de materiais para atletas de alto e médio padrão por meio de lojas patrocinadoras, para todo o Brasil. Formação técnica e curso da área com certificação assinada, para todo o Brasil.">
   <meta name="twitter:image" content="https://www.bikeinhousee.com.br/assets/compartilhar/arte-compartilhamento.png">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"BikeShop","@id":"https://www.bikeinhousee.com.br/#bikeinhouse","name":"BikeIn'House","alternateName":"SOS BIKE","url":"https://www.bikeinhousee.com.br/","telephone":"+55-51-99355-5977","description":"Oficina de bicicleta a domicílio em Porto Alegre/RS. BikeIn'House, antiga SOS BIKE.","areaServed":{"@type":"City","name":"Porto Alegre"},"openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"07:00","closes":"22:00"},"sameAs":["https://www.instagram.com/bikeinhousee/","https://www.facebook.com/bikeinhousee/"]}
+  {"@context":"https://schema.org","@type":"BikeShop","@id":"https://www.bikeinhousee.com.br/#bikeinhouse","name":"BikeIn'House","alternateName":"SOS BIKE","url":"https://www.bikeinhousee.com.br/","telephone":"+55-51-99355-5977","description":"Oficina de bicicleta a domicílio em Porto Alegre/RS. BikeIn'House, antiga SOS BIKE.","areaServed":{"@type":"City","name":"Porto Alegre"},"openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00","closes":"20:00"},"sameAs":["https://www.instagram.com/bikeinhousee/","https://www.facebook.com/bikeinhousee/"]}
   </script>
   <meta name="theme-color" content="#090c0a" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -5308,7 +5308,7 @@ document.addEventListener('click',function(e){if(!painel.hidden&&!painel.contain
         <div class="carbon-card rule-item">
           <span class="rule-num">2</span>
           <p class="rule-text">
-            Atendimentos presenciais ocorrem de <strong>segunda a sexta das 7h às 22h</strong>, mediante agendamento antecipado, disponibilidade de horário e confirmação pelo WhatsApp após concluir o cadastro.
+            Atendimentos presenciais ocorrem de <strong>segunda a sexta das 8h às 20h</strong>, mediante agendamento antecipado, disponibilidade de horário e confirmação pelo WhatsApp após concluir o cadastro.
           </p>
         </div>
 
@@ -5625,9 +5625,9 @@ document.addEventListener('click',function(e){if(!painel.hidden&&!painel.contain
         <div class="panel-header">
           <div>
             <span class="panel-kicker neon-text">02 Local e Hora • Montagem Domiciliar</span>
-            <h3 class="panel-title">Dia, Horário (07h–22h) e Estrutura do Local</h3>
+            <h3 class="panel-title">Dia, Horário (08h–20h) e Estrutura do Local</h3>
           </div>
-          <span class="pill-badge neon-pill">Seg. a sex. • 07:00 às 22:00</span>
+          <span class="pill-badge neon-pill">Seg. a sex. • 08:00 às 20:00</span>
         </div>
 
         <div class="form-grid-2" style="margin-bottom:24px;">
@@ -5635,13 +5635,13 @@ document.addEventListener('click',function(e){if(!painel.hidden&&!painel.contain
             <label for="input-date" class="field-label">Data do Atendimento Presencial</label>
             <input id="input-date" type="date" class="field-input" />
             <p style="margin:8px 0 0 0; font-size:0.78rem; color:#86efac;">
-              Atendimento presencial de segunda a sexta das 7h às 22h com confirmação pelo WhatsApp.
+              Atendimento presencial de segunda a sexta das 8h às 20h com confirmação pelo WhatsApp.
             </p>
           </div>
 
           <div class="carbon-card" style="padding:18px;">
-            <label for="input-time" class="field-label">Horário Preferencial (07:00 às 22:00)</label>
-            <input id="input-time" type="time" min="07:00" max="22:00" value="09:00" class="field-input" />
+            <label for="input-time" class="field-label">Horário Preferencial (08:00 às 20:00)</label>
+            <input id="input-time" type="time" min="08:00" max="20:00" value="09:00" class="field-input" />
             <div class="preset-times-row">
               <button type="button" data-preset-time="08:00" class="preset-time-btn">08:00</button>
               <button type="button" data-preset-time="10:30" class="preset-time-btn">10:30</button>
@@ -6286,7 +6286,7 @@ document.addEventListener('click',function(e){if(!painel.hidden&&!painel.contain
     }
 
     function formatDateBR(isoDate) {
-      if (!isoDate) return 'A combinar (seg. a sex., 07h às 22h)';
+      if (!isoDate) return 'A combinar (seg. a sex., 08h às 20h)';
       const parts = isoDate.split('-');
       if (parts.length !== 3) return isoDate;
       return `${parts[2]}/${parts[1]}/${parts[0]}`;
