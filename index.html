@@ -5588,7 +5588,7 @@ document.addEventListener('click',function(e){if(!painel.hidden&&!painel.contain
           </div>
 
           <div class="span-2">
-            <label for="input-address" class="field-label">
+            </div><div class="span-2"><label for="input-neighborhood" class="field-label">Bairro atendido em Porto Alegre <span style="color:#4ade80;">*</span></label><select id="input-neighborhood" required class="field-input" style="font-size:1.05rem; min-height:52px;"><option value="">Selecione o bairro</option><option value="Auxiliadora">Auxiliadora</option><option value="Bela Vista">Bela Vista</option><option value="Boa Vista">Boa Vista</option><option value="Chácara das Pedras">Chácara das Pedras</option><option value="Cidade Baixa">Cidade Baixa</option><option value="Higienópolis">Higienópolis</option><option value="Ipanema">Ipanema</option><option value="Jardim Botânico">Jardim Botânico</option><option value="Jardim Europa">Jardim Europa</option><option value="Jardim Lindóia">Jardim Lindóia</option><option value="Menino Deus">Menino Deus</option><option value="Moinhos de Vento">Moinhos de Vento</option><option value="Mont'Serrat">Mont'Serrat</option><option value="Passo d'Areia">Passo d'Areia</option><option value="Petrópolis">Petrópolis</option><option value="Rio Branco">Rio Branco</option><option value="Santana">Santana</option><option value="Três Figueiras">Três Figueiras</option><option value="Tristeza">Tristeza</option><option value="Vila Assunção">Vila Assunção</option><option value="Outro bairro de Porto Alegre">Outro bairro de Porto Alegre</option></select></div><div class="span-2"><label for="input-address" class="field-label">
               Endereço Completo em Porto Alegre (Rua, Número, Bairro e Complemento) <span style="color:#4ade80;">*</span>
             </label>
             <input id="input-address" type="text" required placeholder="Ex.: Av. Carlos Gomes, 1200 - Bela Vista - Porto Alegre" class="field-input" />
@@ -6081,7 +6081,7 @@ document.addEventListener('click',function(e){if(!painel.hidden&&!painel.contain
       client: {
         name: '',
         phone: '',
-        address: '',
+        address: '', neighborhood: '',
         bike: ''
       },
       schedule: {
@@ -6323,7 +6323,7 @@ document.addEventListener('click',function(e){if(!painel.hidden&&!painel.contain
           </div>
           <div class="form-grid-2" style="gap:8px; font-size:0.875rem;">
             <div><span style="color:#cbd5e1;">Cliente:</span> <strong>${escapeHTML(appState.client.name)}</strong></div>
-            <div><span style="color:#cbd5e1;">Celular:</span> <strong>${escapeHTML(appState.client.phone)}</strong></div>
+            <div><span style="color:#cbd5e1;">Celular:</span> <strong>${escapeHTML(appState.client.phone)}</strong></div><div class="span-2"><span style="color:#cbd5e1;">Bairro:</span> <strong>${escapeHTML(appState.client.neighborhood)}</strong></div>
             <div class="span-2"><span style="color:#cbd5e1;">Endereço:</span> <strong>${escapeHTML(appState.client.address)}</strong></div>
             <div class="span-2"><span style="color:#cbd5e1;">Bike / E-Bike:</span> <strong class="neon-text">${escapeHTML(appState.client.bike)}</strong></div>
           </div>
@@ -6378,7 +6378,7 @@ document.addEventListener('click',function(e){if(!painel.hidden&&!painel.contain
         ``,
         `👤 *01 CADASTRO:*`,
         `• *Nome:* ${appState.client.name}`,
-        `• *Celular:* ${appState.client.phone}`,
+        `• *Celular:* ${appState.client.phone}`, `• *Bairro:* ${appState.client.neighborhood}`,
         `• *Endereço:* ${appState.client.address}`,
         `• *Bicicleta / E-Bike:* ${appState.client.bike}`,
         ``,
@@ -6481,20 +6481,20 @@ document.addEventListener('click',function(e){if(!painel.hidden&&!painel.contain
         });
       });
 
-      document.getElementById('form-personal').addEventListener('submit', (e) => {
+      let previousNeighborhood = ''; document.getElementById('input-neighborhood').addEventListener('change', (e) => { const neighborhood = e.target.value.trim(); const addressInput = document.getElementById('input-address'); let address = addressInput.value.trim(); if (previousNeighborhood) { const previousSuffix = ` - ${previousNeighborhood} - Porto Alegre`; if (address.endsWith(previousSuffix)) address = address.slice(0, -previousSuffix.length).trim(); else if (address === `${previousNeighborhood} - Porto Alegre`) address = ''; } if (neighborhood && neighborhood !== 'Outro bairro de Porto Alegre') { address = address ? `${address} - ${neighborhood} - Porto Alegre` : `${neighborhood} - Porto Alegre`; } addressInput.value = address; previousNeighborhood = neighborhood; }); document.getElementById('form-personal').addEventListener('submit', (e) => {
         e.preventDefault();
         const name = document.getElementById('input-name').value.trim();
-        const phone = document.getElementById('input-phone').value.trim();
+        const phone = document.getElementById('input-phone').value.trim(); const neighborhood = document.getElementById('input-neighborhood').value.trim();
         const address = document.getElementById('input-address').value.trim();
         const bike = document.getElementById('input-bike').value.trim();
 
-        if (!name || !phone || !address || !bike) {
+        if (!name || !phone || !neighborhood || !address || !bike) {
           soundEngine.ringBikeBell(false);
-          showToast('⚠️ Preencha Nome, Celular, Endereço e Modelo da Bicicleta ou E-Bike.', 'error');
+          showToast('⚠️ Preencha Nome, Celular, Bairro, Endereço e Modelo da Bicicleta ou E-Bike.', 'error');
           return;
         }
 
-        appState.client = { name, phone, address, bike };
+        appState.client = { name, phone, address, neighborhood, bike };
         appState.personalSaved = true;
 
         document.getElementById('reception-hint').innerHTML =
