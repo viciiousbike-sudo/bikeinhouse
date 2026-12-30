@@ -6090,8 +6090,8 @@ document.addEventListener('click',function(e){if(!painel.hidden&&!painel.contain
         conditions: []
       },
       selectedServices: new Set(),
-      unlockedStep: 1,
-      unlockedCard: 1
+      unlockedStep: 5,
+      unlockedCard: 6
     };
 
     function showToast(message, type = 'success') {
@@ -6277,6 +6277,8 @@ document.addEventListener('click',function(e){if(!painel.hidden&&!painel.contain
     }
 
     function syncOrderData() {
+      const _n=document.getElementById('input-name').value.trim(),_p=document.getElementById('input-phone').value.trim(),_b=document.getElementById('input-neighborhood').value.trim(),_a=document.getElementById('input-address').value.trim(),_k=document.getElementById('input-bike').value.trim();
+      if(_n&&_p&&_b&&_a&&_k){appState.client={name:_n,phone:_p,address:_a,neighborhood:_b,bike:_k};appState.personalSaved=true;}
       appState.schedule.date = document.getElementById('input-date').value;
       appState.schedule.time = document.getElementById('input-time').value;
       const checkedLocals = [];
@@ -6418,8 +6420,8 @@ document.addEventListener('click',function(e){if(!painel.hidden&&!painel.contain
         soundEngine.ringBikeBell(false);
 
         document.getElementById('splash-screen').classList.add('hidden');
-        document.getElementById('rules-screen').classList.remove('hidden');
-        scrollPageToTop();
+        document.getElementById('workshop-screen').classList.remove('hidden');
+        switchEnvironment(1, true, true);
 
       });
 
@@ -6451,8 +6453,7 @@ document.addEventListener('click',function(e){if(!painel.hidden&&!painel.contain
           document.getElementById('accept-rules-check').checked = false;
         }
         document.getElementById('rules-screen').classList.add('hidden');
-        document.getElementById('workshop-screen').classList.add('hidden');
-        document.getElementById('splash-screen').classList.remove('hidden');
+        document.getElementById('workshop-screen').classList.remove('hidden');
         scrollPageToTop();
       });
 
@@ -6668,6 +6669,7 @@ document.addEventListener('click',function(e){if(!painel.hidden&&!painel.contain
       })();
 
       document.getElementById('btn-send-whatsapp').addEventListener('click', () => {
+        syncOrderData();
         if (!appState.personalSaved) {
           showToast('⚠️ Complete seus dados em 01 Cadastro primeiro.', 'error');
           switchEnvironment(1, true);
